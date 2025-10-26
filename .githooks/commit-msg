@@ -1,0 +1,58 @@
+#!/bin/sh
+#
+# Git hook to validate commit messages follow Conventional Commits format
+# https://www.conventionalcommits.org/
+#
+# Format: <type>(<scope>): <description>
+# Example: feat(chat): add streaming responses
+#
+# Valid types: feat, fix, docs, style, refactor, test, chore, perf, ci, build
+
+# Get the commit message (the first line)
+commit_msg_file=$1
+commit_msg=$(head -n 1 "$commit_msg_file")
+
+# Regex pattern for conventional commits
+# Matches: type(scope): description OR type: description
+# Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert
+pattern="^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\([a-z0-9\-]+\))?(!)?: .{1,}"
+
+# Check if commit message matches the pattern
+if ! echo "$commit_msg" | grep -qE "$pattern"; then
+    echo ""
+    echo "❌ ERROR: Commit message doesn't follow Conventional Commits format"
+    echo ""
+    echo "Your commit message:"
+    echo "  $commit_msg"
+    echo ""
+    echo "Expected format:"
+    echo "  <type>(<scope>): <description>"
+    echo ""
+    echo "Valid types:"
+    echo "  feat     - New feature"
+    echo "  fix      - Bug fix"
+    echo "  docs     - Documentation changes"
+    echo "  style    - Code style (formatting, whitespace)"
+    echo "  refactor - Code refactoring"
+    echo "  test     - Adding or updating tests"
+    echo "  chore    - Maintenance tasks"
+    echo "  perf     - Performance improvements"
+    echo "  ci       - CI/CD changes"
+    echo "  build    - Build system changes"
+    echo "  revert   - Revert a previous commit"
+    echo ""
+    echo "Examples:"
+    echo "  feat: add dark mode support"
+    echo "  fix(chat): resolve message editing crash"
+    echo "  docs: update README installation steps"
+    echo "  refactor(api): simplify request handling"
+    echo ""
+    echo "For breaking changes, add '!' after type:"
+    echo "  feat!: remove deprecated API methods"
+    echo ""
+    exit 1
+fi
+
+# All good!
+exit 0
+
