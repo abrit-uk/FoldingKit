@@ -748,7 +748,81 @@ FoldingKit transformation is complete when:
 - Proper `.cursor/rules/` structure with 3 rule files
 - Documentation up to date
 
-**Next:** Awaiting user approval to proceed with Phase 2 (Rename & Rebrand)
+**Next:** Phase 2 naming strategy proposed - awaiting user approval
+
+---
+
+### Session 3: Phase 2 Naming Strategy - DECIDED
+
+**Naming Decisions (Approved):**
+
+1. **Project/Package Names:** Use "FoldingKit" (this IS the FoldingKit starter
+   kit)
+2. **Bundle ID:** `com.foldingsky.foldingkit` (existing company, will publish to
+   App Store)
+3. **Team ID:** Keep `4FQ4HSL278` (for App Store publishing, document that users
+   must change)
+4. **Logo Assets:** Generic names (`AppLogoDark`, `AppLogoLight`)
+5. **Test Targets:** Generic names (`UITests`, `MacOSUITests`)
+
+**Rationale:**
+
+- FoldingKit will be published to App Store alongside Cumbersome
+- Users must customize: Team ID, Bundle ID, app name, assets
+- Generic asset names reduce rename work for users
+- README will document required customization steps
+
+**Actions Taken:**
+
+- ✅ Removed duplicate files from root
+- ✅ Working with original files in `cumbersome/` directory
+- ✅ Decisions documented, ready to execute rename
+
+**Phase 2 Rename - IN PROGRESS:**
+
+Directory/File Renames:
+
+- ✅ `cumbersome/` → `foldingkit/`
+- ✅ `Cumbersome/` → `FoldingKit/`
+- ✅ `CumbersomeApp.swift` → `FoldingKitApp.swift`
+- ✅ `Cumbersome.entitlements` → `FoldingKit.entitlements`
+- ✅ `Cumbersome-Dev.entitlements` → `FoldingKit-Dev.entitlements`
+- ✅ `CumbersomeUITests/` → `UITests/`
+- ✅ `CumbersomeMacOSUITests/` → `MacOSUITests/`
+- ✅ `CumbersomeCore/` → `FoldingKitCore/`
+- ✅ `CumbersomeCore.swift` → `FoldingKitCore.swift`
+- ✅ `CumbersomeCoreTests/` → `FoldingKitCoreTests/`
+- ✅ `Cumbersome.xcodeproj` → `FoldingKit.xcodeproj`
+- ✅ `Cumbersome.xctestplan` → `FoldingKit.xctestplan`
+- ✅ `CumbersomeLogoDark.imageset` → `AppLogoDark.imageset`
+- ✅ `CumbersomeLogoLight.imageset` → `AppLogoLight.imageset`
+
+Structure Improvements:
+
+- ✅ Flattened directory structure - moved everything to root (standard iOS
+  practice)
+- ✅ Removed nested `foldingkit/` directory (was redundant)
+
+Code & Configuration Updates:
+
+- ✅ Updated Package.swift (FoldingKitCore package name)
+- ✅ Updated FoldingKitApp.swift (import and struct name)
+- ✅ Updated FoldingKitCore.swift (struct name)
+- ✅ Updated entitlements (iCloud containers: com.foldingsky.foldingkit)
+- ✅ Updated Xcode project (all bundle IDs: com.foldingsky.foldingkit)
+- ✅ Updated Xcode scheme (FoldingKit.xcscheme)
+- ✅ Updated test plan (FoldingKit.xctestplan)
+- ✅ Renamed test file (FoldingKitCoreTests.swift)
+- ✅ Updated all test imports (import FoldingKitCore)
+- ✅ Updated README.md with correct structure and customization instructions
+
+**Phase 2 Status:** Core rename complete - ready for build verification
+
+Documentation Updates:
+
+- ✅ Added feature documentation guidelines to best-practices.mdc
+- ✅ Documented planning doc approach in README.md
+- ✅ Clarified when to use docs/ for features (major work, not quick fixes)
 
 ---
 

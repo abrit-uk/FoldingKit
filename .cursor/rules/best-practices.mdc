@@ -53,3 +53,29 @@ Solutions:
 - Prefer built-in APIs over custom calculations
 - Keep code simple, maintainable, and robust
 - NO backwards compatibility - write for current platform only
+
+## Feature Documentation
+
+**For major features/transformations:**
+
+Start by creating a planning doc in `docs/FEATURE_NAME_YYYY-MM-DD.md`:
+
+- Document the approach and phases
+- Keep it updated as you work (not just at the end)
+- Serves as both guide and historical record
+- Update progress sections as tasks complete
+
+**For quick features:**
+
+Not every feature needs a separate doc. Use this approach for:
+
+- Multi-phase work
+- Complex transformations
+- Architectural changes
+- Features that need planning
+
+Skip it for:
+
+- Simple bug fixes
+- Quick UI tweaks
+- Single-file changes
