@@ -890,12 +890,13 @@ Configuration & Code Cleanup:
 - ✅ Updated repository URL in .chglog/config.yml
   (https://github.com/foldingsky/FoldingKit)
 - ✅ Updated README.md clone command with actual repository URL
+- ✅ Reset CHANGELOG.md to clean state (ready for 1.0.0 release)
 
 **Phase 2 Complete:** All renames done, configurations updated, ready for Xcode
 testing
 
-**Note:** CHANGELOG.md has old URLs but will be regenerated with
-`make changelog`
+When you run `make changelog` or `make release`, it will auto-generate from
+conventional commits.
 
 ---
 
