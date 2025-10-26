@@ -1,0 +1,55 @@
+---
+description:
+  Swift 6 concurrency, modern SwiftUI patterns, and DRY principle for iOS 18+ /
+  macOS 15+
+alwaysApply: true
+---
+
+## Swift 6 Concurrency
+
+- All models crossing actors MUST be `Sendable`
+- ViewModels: `@MainActor` and `@Observable`
+- Singletons: `nonisolated(unsafe) static let shared`
+- File I/O: nonisolated with `DispatchQueue.global`
+- Typed throws: `throws(APIError)` not `throws`
+
+## Modern SwiftUI (iOS 18+ / macOS 15+)
+
+- `.onChange(of:)` WITHOUT trailing closure
+- `.scrollPosition($scrollPosition)` instead of `ScrollViewReader`
+- `.task(id:)` instead of `.onAppear` + `.onChange`
+- `@Observable` instead of `NotificationCenter`
+- SF Symbols 6 with `.symbolEffect()` animations
+
+## Avoid These Patterns
+
+- ❌ `NotificationCenter` → Use `@Observable`
+- ❌ `ScrollViewReader` → Use `.scrollPosition()`
+- ❌ `DispatchQueue.main.async` → Use structured concurrency
+- ❌ `NSFilePresenter` → Conflicts with `@MainActor`
+- ❌ `.reversed()` on arrays / `.scaleEffect()` inversions
+- ❌ Magic numbers / hard-coded values
+
+## DRY Principle
+
+**Before implementing, check for similar logic in the codebase.**
+
+Red flags:
+
+- Copy-pasting code
+- Similar logic in multiple places (OpenAI vs Anthropic paths)
+- Repeated conditional checks
+- Duplicate helpers
+
+Solutions:
+
+- Extract shared logic into helper methods
+- Parameterize differences instead of duplicating
+- Use helper functions both paths can call
+
+## Implementation Standards
+
+- Use canonical SwiftUI solutions, not hacks or workarounds
+- Prefer built-in APIs over custom calculations
+- Keep code simple, maintainable, and robust
+- NO backwards compatibility - write for current platform only

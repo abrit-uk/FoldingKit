@@ -50,10 +50,14 @@ Deliverables:
 - ✅ `docs/SECURITY_REPORT_2025-10-26.md` - Complete security audit
 - ✅ `docs/FOLDINGKIT_TRANSFORMATION_2025-10-26.md` - This transformation plan
 - ✅ `.gitignore` - Enhanced with security recommendations
+- ✅ `.cursor/rules/avoid-overconfidence.mdc` - Enhanced with tool/model
+  knowledge warnings
 - ✅ Deleted 7 old Cumbersome-specific docs
-- ✅ Deleted incorrect `.cursorrules` (proper `.cursor/rules/*.mdc` already
-  exists)
+- ✅ Deleted incorrect `.cursorrules` file (proper `.cursor/rules/*.mdc`
+  structure)
+- ✅ Consolidated `model-names.mdc` into `avoid-overconfidence.mdc`
 - ✅ Moved transformation docs to root `docs/` directory
+- ✅ Configured git hooks (`make hooks-install` run)
 
 ### 📋 Ready for Review/Commit
 
@@ -110,7 +114,10 @@ Deliverables:
 /Users/peterbray/repos/foldingkit/
 ├── README.md ✅ (Updated for FoldingKit)
 ├── .gitignore ✅ (Enhanced)
-├── .cursor/rules/*.mdc ✅ (Properly configured)
+├── .cursor/rules/ ✅
+│   ├── avoid-overconfidence.mdc (enhanced with tool/model warnings)
+│   ├── best-practices.mdc (Swift 6, SwiftUI, DRY)
+│   └── ui-test-principles.mdc
 ├── LICENSE ⏳
 ├── CHANGELOG.md ⏳
 ├── Makefile ⚠️
@@ -713,13 +720,36 @@ FoldingKit transformation is complete when:
 
 ---
 
-## Current Status: Phase 0 - Ready to Begin
+## Latest Updates (2025-10-26)
 
-Next immediate actions:
+### Session 2: Git Hooks & Cursor Rules Cleanup
 
-1. Run security audit (Phase 0)
-2. Report findings to user
-3. Await user approval to proceed
-4. Begin Phase 1 documentation updates
+**Completed:**
+
+- ✅ Fixed git hooks - ran `make hooks-install` to configure `core.hooksPath`
+- ✅ Removed outdated `.cursorrules` file (finally deleted via terminal)
+- ✅ Enhanced `.cursor/rules/avoid-overconfidence.mdc` with warnings about:
+  - Don't trust knowledge about Cursor IDE features
+  - Don't trust knowledge about AI model names/versions
+  - General principle: Your knowledge is outdated, ask first
+- ✅ Consolidated `model-names.mdc` into `avoid-overconfidence.mdc`
+- ✅ Deleted `model-names.mdc` as separate file
+- ✅ Removed Cumbersome-specific references (`selectBestModel()`,
+  `AIProvider.swift`)
+- ✅ Consolidated `dry-principle.mdc` and `modern-platform.mdc` into
+  `best-practices.mdc`
+- ✅ Updated README.md and transformation doc with current structure
+- ✅ Renamed `SECURITY_AUDIT_REPORT_2025-10-26.md` →
+  `SECURITY_REPORT_2025-10-26.md`
+
+**Current State:**
+
+- Git hooks now active and enforcing conventional commits
+- Proper `.cursor/rules/` structure with 3 rule files
+- Documentation up to date
+
+**Next:** Awaiting user approval to proceed with Phase 2 (Rename & Rebrand)
+
+---
 
 **Remember: NO GIT COMMITS OR PUSHES - User handles all git operations**

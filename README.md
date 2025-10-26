@@ -171,10 +171,8 @@ FoldingKit/
 │
 ├── .cursor/                          # Cursor AI development rules
 │   └── rules/                        # Individual rule files
-│       ├── avoid-overconfidence.mdc  # Code confidence guidelines
-│       ├── dry-principle.mdc         # Don't Repeat Yourself
-│       ├── model-names.mdc           # AI model naming conventions
-│       ├── modern-platform.mdc       # iOS 18/macOS 15/Swift 6 patterns
+│       ├── avoid-overconfidence.mdc  # Don't trust outdated knowledge
+│       ├── best-practices.mdc        # Swift 6, SwiftUI, DRY principle
 │       └── ui-test-principles.mdc    # UI testing best practices
 │
 ├── docs/                             # Documentation
