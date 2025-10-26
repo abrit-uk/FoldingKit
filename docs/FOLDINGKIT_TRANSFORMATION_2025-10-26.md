@@ -887,9 +887,15 @@ Configuration & Code Cleanup:
 - ✅ Renamed ui-test-principles.mdc → test-principles.mdc (covers all testing)
 - ✅ Consolidated Tests/TESTING_GUIDELINES.md into test-principles.mdc
 - ✅ Added performance guidelines (no artificial delays) to test-principles.mdc
+- ✅ Updated repository URL in .chglog/config.yml
+  (https://github.com/foldingsky/FoldingKit)
+- ✅ Updated README.md clone command with actual repository URL
 
 **Phase 2 Complete:** All renames done, configurations updated, ready for Xcode
 testing
+
+**Note:** CHANGELOG.md has old URLs but will be regenerated with
+`make changelog`
 
 ---
 

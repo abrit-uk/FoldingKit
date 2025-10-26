@@ -39,8 +39,8 @@ features removed, leaving clean, reusable patterns.
 ## Quick Start
 
 ```bash
-git clone [your-repo-url]
-cd foldingkit
+git clone https://github.com/foldingsky/FoldingKit.git
+cd FoldingKit
 make setup          # Install tools and configure git hooks
 open FoldingKit.xcodeproj
 ```
