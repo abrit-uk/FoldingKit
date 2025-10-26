@@ -1,0 +1,66 @@
+# SwiftFormat configuration file
+# Version 0.52.0
+
+--swiftversion 5.9
+
+# Formatting options
+--indent 4
+--tabwidth 4
+--maxwidth 120
+--wraparguments before-first
+--wrapparameters before-first
+--wrapcollections before-first
+--closingparen balanced
+--commas inline
+--trimwhitespace always
+--insertlines enabled
+--removelines enabled
+--allman false
+--semicolons never
+--ranges spaced
+--empty void
+--hexliteralcase uppercase
+--exponentcase lowercase
+
+# Rules to enable
+--enable isEmpty
+--enable sortImports
+--enable duplicateImports
+--enable unusedArguments
+--enable redundantSelf
+--enable redundantReturn
+--enable redundantParens
+--enable redundantGet
+--enable redundantInit
+--enable redundantVoidReturnType
+--enable redundantNilInit
+--enable redundantLet
+--enable redundantPattern
+--enable redundantRawValues
+--enable redundantExtensionACL
+--enable redundantFileprivate
+--enable redundantObjc
+--enable redundantType
+--enable redundantBreak
+--enable redundantClosure
+--enable redundantBackticks
+--enable spaceAroundParens
+--enable spaceInsideParens
+--enable spaceAroundBrackets
+--enable spaceInsideBrackets
+--enable spaceAroundBraces
+--enable spaceInsideBraces
+--enable spaceAroundGenerics
+--enable spaceInsideGenerics
+--enable spaceAroundOperators
+--enable spaceAroundComments
+--enable leadingDelimiters
+--enable trailingSpace
+--enable consecutiveSpaces
+--enable consecutiveBlankLines
+--enable blankLinesAtEndOfScope
+--enable blankLinesAtStartOfScope
+--enable blankLinesBetweenScopes
+
+# Rules to disable
+--disable wrapMultilineStatementBraces

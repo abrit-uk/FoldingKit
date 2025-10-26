@@ -20,6 +20,48 @@ building native Apple platform apps with:
 This transformation requires carefully removing Cumbersome-specific code while
 preserving the architecture and patterns that make it valuable as a starter kit.
 
+## Core Goal: Maximum Generic Naming
+
+**Principle:** Use generic names everywhere possible. Only use "FoldingKit"
+where absolutely required.
+
+**Why:** This is a starter kit. Users should rename as little as possible when
+adapting it.
+
+**Must be "FoldingKit" (for App Store publishing):**
+
+- App target directory: `FoldingKit/`
+- App struct: `FoldingKitApp`
+- Xcode project: `FoldingKit.xcodeproj`
+- Bundle IDs: `com.foldingsky.foldingkit`
+- Product name in Xcode
+
+**Should be Generic (users don't rename):**
+
+- Package name: `Core` (not FoldingKitCore)
+- Test directories: `CoreTests`, `UITests`, `MacOSUITests`
+- Function names, class names (unless app-specific)
+- Storage identifiers where possible
+- Internal references
+
+**Analysis: Should `FoldingKitCore` → `Core`?**
+
+Arguments FOR generic "Core":
+
+- Users never have to rename the package
+- More generic = better starter kit
+- Simpler imports: `import Core`
+
+Arguments AGAINST:
+
+- "Core" is too generic - high conflict risk with other packages
+- Standard iOS practice: namespace with app name
+- Swift packages should have unique, descriptive names
+- `import Core` is unclear vs `import FoldingKitCore`
+
+**Decision:** Keep `FoldingKitCore` - follows iOS conventions and prevents
+conflicts. User rename burden (one find/replace for imports) is acceptable.
+
 ---
 
 ## Current Progress
@@ -116,8 +158,8 @@ Deliverables:
 ├── .gitignore ✅ (Enhanced)
 ├── .cursor/rules/ ✅
 │   ├── avoid-overconfidence.mdc (enhanced with tool/model warnings)
-│   ├── best-practices.mdc (Swift 6, SwiftUI, DRY)
-│   └── ui-test-principles.mdc
+│   ├── best-practices.mdc (Swift 6, SwiftUI, DRY, feature docs)
+│   └── test-principles.mdc (unit & UI testing, performance)
 ├── LICENSE ⏳
 ├── CHANGELOG.md ⏳
 ├── Makefile ⚠️
@@ -818,11 +860,53 @@ Code & Configuration Updates:
 
 **Phase 2 Status:** Core rename complete - ready for build verification
 
-Documentation Updates:
+Configuration & Code Cleanup:
 
+- ✅ Updated .swiftlint.yml paths (FoldingKit, FoldingKitCore, UITests,
+  MacOSUITests)
+- ✅ Updated Makefile (FoldingKit.xcodeproj, FoldingKit scheme)
+- ✅ Updated scripts (update-version.sh, release-auto.sh temp file names)
+- ✅ Updated user-facing strings ("Settings" not "Cumbersome Settings")
+- ✅ Updated storage paths (FoldingKitConversations, FoldingKit keychain)
+- ✅ Updated test class names and assertions
 - ✅ Added feature documentation guidelines to best-practices.mdc
 - ✅ Documented planning doc approach in README.md
-- ✅ Clarified when to use docs/ for features (major work, not quick fixes)
+
+**Verification:**
+
+- ✅ Zero "Cumbersome" references in Sources/, Tests/, UITests/, MacOSUITests/,
+  FoldingKit/
+- ✅ Only doc references remain (README history, transformation docs, old
+  CHANGELOG)
+- ✅ Cleaned build cache for fresh build
+- ✅ Updated FoldingKit.xctestplan test target names (UITests, MacOSUITests,
+  FoldingKitCoreTests)
+- ✅ Removed all "FoldingKit.ai" references from script headers
+- ✅ Simplified script comments to be generic and non-brittle
+- ✅ Updated release-auto.sh test directory path (MacOSUITests)
+- ✅ Renamed ui-test-principles.mdc → test-principles.mdc (covers all testing)
+- ✅ Consolidated Tests/TESTING_GUIDELINES.md into test-principles.mdc
+- ✅ Added performance guidelines (no artificial delays) to test-principles.mdc
+
+**Phase 2 Complete:** All renames done, configurations updated, ready for Xcode
+testing
+
+---
+
+### What Users Must Rename (Minimal)
+
+When adapting FoldingKit:
+
+1. Xcode project: `FoldingKit.xcodeproj` → `YourApp.xcodeproj`
+2. App directory: `FoldingKit/` → `YourApp/`
+3. App struct: `FoldingKitApp` → `YourAppApp`
+4. Package imports: `import FoldingKitCore` → `import YourAppCore`
+5. Package.swift: Rename `FoldingKitCore` to `YourAppCore`
+6. Bundle IDs: Update to your company/app
+7. Team ID: Update to your team (currently `4FQ4HSL278`)
+
+Everything else (UITests, MacOSUITests, asset names) stays generic - no rename
+needed!
 
 ---
 
