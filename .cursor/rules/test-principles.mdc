@@ -1,0 +1,100 @@
+---
+description: Testing best practices for unit tests and UI tests
+alwaysApply: false
+---
+
+## DO NOT Run UI Tests
+
+**NEVER run UI tests yourself.** User will run them and report results.
+
+- Do NOT use `xcodebuild test` or similar for UI tests
+- Write or fix UI test code only - leave execution to user
+- Unit tests with `swift test` are fine to run
+
+## Performance - NEVER Add Artificial Delays
+
+**DO NOT** add `Task.sleep()` or delays to mock functions.
+
+Tests should be:
+
+- **Fast**: Run in milliseconds, not seconds
+- **Deterministic**: Same result every time
+- **Reliable**: Not timing-dependent
+
+```swift
+// ❌ BAD - 28x slower tests
+if mockMode {
+    try await Task.sleep(nanoseconds: 1_000_000_000)
+    return mockResponse()
+}
+
+// ✅ GOOD - Fast and reliable
+if mockMode {
+    return mockResponse()
+}
+```
+
+For async behavior:
+
+```swift
+// ✅ Use proper async/await
+await viewModel.performAction()
+XCTAssertTrue(viewModel.isComplete)
+
+// ✅ Use XCTestExpectation for complex flows
+let expectation = expectation(description: "Async operation")
+await fulfillment(of: [expectation], timeout: 1.0)
+```
+
+## Launch Arguments for UI Tests
+
+Control app behavior in tests:
+
+- `UI_TESTING` - Enables test mode
+- `RESET_STATE` - Clears all state (keychain, iCloud, UserDefaults)
+- `UI_ENABLE_CHAT` - Sets up mock key, enables mock API
+- `UI_MOCK_API` - Enables mock API responses
+- `UI_DISABLE_AUTO_TITLES` - Disables auto-title generation
+- `UI_ENABLE_ENSEMBLE` - Enables ensemble mode
+
+Combine as needed: `["UI_TESTING", "RESET_STATE", "UI_MOCK_API"]`
+
+## Mock Implementation
+
+Use dependency injection with protocols:
+
+```swift
+protocol KeychainManagerProtocol {
+    func store(apiKey: String, for provider: AIProvider) throws
+}
+
+class MockKeychainManager: KeychainManagerProtocol {
+    private var storage: [String: String] = [:]
+    func store(apiKey: String, for provider: AIProvider) throws {
+        storage[provider.keychainIdentifier] = apiKey
+    }
+}
+```
+
+Never test against real system services (Keychain, network, file I/O).
+
+## Avoid Redundant Tests
+
+- If a comprehensive test uses functionality, simpler existence checks are
+  redundant
+- Implicit verification through usage > explicit element existence checks
+- Test actual user workflows, not element presence
+- If removing a test wouldn't reduce coverage, it's probably redundant
+
+## Keep Tests DRY
+
+- Extract common setup into helper methods
+- Use shared assertions for repeated patterns
+- Test navigation flows once, reuse helpers
+
+## UI Test Considerations
+
+- Multiple providers mean more scrolling - use `app.swipeUp()` to reach elements
+- Auto-title generation changes titles - use `UI_DISABLE_AUTO_TITLES` when
+  needed
+- Check element existence before assuming location
