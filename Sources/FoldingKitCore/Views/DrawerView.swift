@@ -1,0 +1,77 @@
+import SwiftUI
+
+public struct DrawerView: View {
+    @Binding var isOpen: Bool
+    let content: () -> AnyView
+    let drawer: () -> AnyView
+
+    private let drawerWidth: CGFloat = 280
+
+    public init(
+        isOpen: Binding<Bool>,
+        @ViewBuilder content: @escaping () -> some View,
+        @ViewBuilder drawer: @escaping () -> some View
+    ) {
+        _isOpen = isOpen
+        self.content = { AnyView(content()) }
+        self.drawer = { AnyView(drawer()) }
+    }
+
+    public var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                content()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .offset(x: isOpen ? drawerWidth : 0)
+                    .disabled(isOpen)
+
+                if isOpen {
+                    Color.black.opacity(0.3)
+                        .ignoresSafeArea()
+                        .offset(x: drawerWidth)
+                        .onTapGesture {
+                            withAnimation {
+                                isOpen = false
+                            }
+                        }
+                }
+
+                drawer()
+                    .frame(width: drawerWidth, height: geometry.size.height)
+                    .offset(x: isOpen ? 0 : -drawerWidth)
+                    .background(.background)
+            }
+            .gesture(
+                DragGesture(minimumDistance: 20)
+                    .onEnded { value in
+                        if abs(value.translation.height) < 100 {
+                            if value.translation.width > 50, !isOpen, value.startLocation.x < 50 {
+                                withAnimation { isOpen = true }
+                            } else if value.translation.width < -50, isOpen {
+                                withAnimation { isOpen = false }
+                            }
+                        }
+                    }
+            )
+        }
+        .animation(.easeInOut(duration: 0.3), value: isOpen)
+    }
+}
+
+public enum DrawerDestination: String, CaseIterable {
+    case home, settings
+
+    public var title: String {
+        switch self {
+        case .home: "Home"
+        case .settings: "Settings"
+        }
+    }
+
+    public var iconName: String {
+        switch self {
+        case .home: "house.fill"
+        case .settings: "gear"
+        }
+    }
+}
