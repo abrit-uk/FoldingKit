@@ -59,11 +59,12 @@ public struct DrawerView: View {
 }
 
 public enum DrawerDestination: String, CaseIterable {
-    case home, settings
+    case home, notes, settings
 
     public var title: String {
         switch self {
         case .home: "Home"
+        case .notes: "Notes"
         case .settings: "Settings"
         }
     }
@@ -71,6 +72,7 @@ public enum DrawerDestination: String, CaseIterable {
     public var iconName: String {
         switch self {
         case .home: "house.fill"
+        case .notes: "note.text"
         case .settings: "gear"
         }
     }

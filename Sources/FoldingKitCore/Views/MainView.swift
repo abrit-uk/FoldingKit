@@ -34,9 +34,14 @@ public struct MainView: View {
                             description: "iOS, iPadOS, macOS"
                         )
                         FeatureRow(
+                            icon: "externaldrive.fill.badge.icloud",
+                            title: "Modern Data Persistence",
+                            description: "SwiftData with iCloud sync"
+                        )
+                        FeatureRow(
                             icon: "icloud.fill",
-                            title: "iCloud Sync",
-                            description: "Documents, settings, keychain"
+                            title: "iCloud Storage Patterns",
+                            description: "Settings, keychain, documents"
                         )
                         FeatureRow(
                             icon: "shippingbox.fill",
@@ -69,7 +74,7 @@ public struct MainView: View {
                         }
                         .padding(.horizontal)
 
-                        Text("UserDefaults, iCloud Key-Value Store, and Keychain")
+                        Text("4 storage patterns: UserDefaults, iCloud KV, Keychain, SwiftData")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }

@@ -1,4 +1,5 @@
 import FoldingKitCore
+import SwiftData
 import SwiftUI
 #if os(macOS)
     import AppKit
@@ -10,6 +11,29 @@ struct FoldingKitApp: App {
     @StateObject private var settingsViewModel = SettingsViewModel()
     @AppStorage("stayOnTop") private var stayOnTop = false
 
+    init() {
+        Debug.log("🚀", "App initializing")
+    }
+
+    var sharedModelContainer: ModelContainer = {
+        Debug.log("📦", "Creating model container")
+        let schema = Schema([SampleNote.self])
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            cloudKitDatabase: .none
+        )
+
+        do {
+            let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            Debug.log("✅", "Model container created successfully")
+            return container
+        } catch {
+            Debug.log("❌", "Failed to create model container: \(error)")
+            fatalError("Could not create ModelContainer: \(error)")
+        }
+    }()
+
     var body: some Scene {
         WindowGroup {
             FoldingKitCore.mainNavigationView(settingsViewModel: settingsViewModel)
@@ -19,13 +43,14 @@ struct FoldingKitApp: App {
                 }
             #endif
         }
+        .modelContainer(sharedModelContainer)
         #if os(macOS)
-        .commands {
-            CommandGroup(after: .windowArrangement) {
-                Toggle("Stay on Top", isOn: $stayOnTop)
-                    .keyboardShortcut("t", modifiers: [.command, .option])
+            .commands {
+                CommandGroup(after: .windowArrangement) {
+                    Toggle("Stay on Top", isOn: $stayOnTop)
+                        .keyboardShortcut("t", modifiers: [.command, .option])
+                }
             }
-        }
         #endif
     }
 

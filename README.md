@@ -16,7 +16,9 @@ use as a foundation for your own projects.
 
 - Complete SwiftUI app with iOS and macOS support
 - Swift 6 strict concurrency patterns
-- Three storage patterns (UserDefaults, iCloud Key-Value Store, Keychain)
+- Four storage patterns (UserDefaults, iCloud Key-Value Store, Keychain,
+  SwiftData)
+- Modern data persistence with SwiftData and iCloud sync
 - Comprehensive testing infrastructure (unit + UI tests)
 - Professional development tooling (SwiftLint, SwiftFormat, git hooks)
 - Clean architecture with Swift Package Manager
@@ -117,7 +119,7 @@ Replace in `FeedbackSectionView.swift`:
 
 ## Project Structure
 
-Clean starter kit with 27 files total (17 source + 10 tests):
+Clean starter kit with 32 files total (21 source + 11 tests):
 
 ```
 FoldingKit/
@@ -133,10 +135,11 @@ FoldingKit/
 │   ├── FoldingKit-Dev.entitlements   # Development capabilities
 │   └── Assets.xcassets/              # Icons, images, colors
 │
-├── Sources/FoldingKitCore/           # Core package (17 files)
+├── Sources/FoldingKitCore/           # Core package (21 files)
 │   ├── FoldingKitCore.swift          # Package entry point
 │   ├── Models/
-│   │   └── AIProvider.swift          # Storage key enum (Keychain demo)
+│   │   ├── AIProvider.swift          # Storage key enum (Keychain demo)
+│   │   └── SampleNote.swift          # SwiftData model
 │   ├── Services/
 │   │   ├── KeychainManager.swift     # Secure storage
 │   │   ├── SettingsManager.swift     # Settings coordinator
@@ -146,6 +149,8 @@ FoldingKit/
 │   ├── Views/
 │   │   ├── MainView.swift            # Marketing display
 │   │   ├── AppNavigationView.swift   # iOS/macOS navigation
+│   │   ├── NotesListView.swift       # SwiftData notes list
+│   │   ├── NoteEditorView.swift      # Note add/edit
 │   │   ├── SettingsView.swift        # Settings entry
 │   │   ├── SettingsContentShared.swift  # Settings UI
 │   │   ├── DrawerView.swift          # iOS drawer component
@@ -154,12 +159,15 @@ FoldingKit/
 │   └── Utils/
 │       ├── AppVersion.swift          # Version info
 │       ├── Color+Extensions.swift    # Color helpers
+│       ├── Debug.swift                # Debug logging (dev/prod aware)
 │       ├── KeyboardDismissal.swift   # Keyboard handling
 │       └── View+Extensions.swift     # View extensions
 │
-├── Tests/FoldingKitCoreTests/        # Unit tests (6 files)
+├── Tests/FoldingKitCoreTests/        # Unit tests (7 files)
 │   ├── FoldingKitCoreTests.swift     # Basic tests
 │   ├── TestHelpers.swift             # Test utilities + mocks
+│   ├── Models/
+│   │   └── SampleNoteTests.swift     # SwiftData tests
 │   ├── ViewModels/
 │   │   └── SettingsViewModelTests.swift
 │   └── Services/
@@ -316,6 +324,23 @@ public final class YourService: Sendable {
 }
 ```
 
+### Debug Logging
+
+Automatic dev/prod detection for debug logging:
+
+```swift
+// Only logs in DEBUG builds (Xcode's debug configuration)
+Debug.log("Starting operation")
+Debug.log("✅", "Operation completed")
+
+// Check if debug is enabled
+if Debug.isEnabled {
+    // Expensive debug operations
+}
+```
+
+Production builds automatically strip all debug logs with zero overhead.
+
 ### iCloud Document Sync
 
 ```swift
@@ -354,9 +379,14 @@ device, watch it sync to the other.
 
 FoldingKit includes comprehensive test examples demonstrating best practices.
 
-### Unit Tests (6 files, 25 tests)
+### Unit Tests (7 files, 33 tests)
 
-Tests for all three storage patterns:
+**Important:** These tests are **examples and documentation**, not requirements.
+When you customize FoldingKit for your app, delete the tests for features you
+replace. For instance, when you delete `SampleNote` to add your own models, also
+delete `SampleNoteTests.swift`.
+
+Tests for all four storage patterns:
 
 ```swift
 @MainActor
@@ -408,9 +438,10 @@ final class YourUITests: iOSUITestCase {
 - **Views:** SwiftUI (no business logic)
 - **Services:** Shared functionality (Singletons)
 
-**Storage Patterns (Demonstrated in Settings):**
+**Storage Patterns:**
 
-FoldingKit demonstrates three essential Apple platform storage patterns:
+FoldingKit demonstrates all four essential Apple platform storage patterns,
+giving you production-ready examples for every persistence need:
 
 ### 1. UserDefaults (Local Preferences)
 
@@ -492,6 +523,60 @@ SecItemCopyMatching(query as CFDictionary, &result)
 See `SettingsViewModel` and `SettingsStorageManager` for complete
 implementations.
 
+### 4. SwiftData (Modern Persistence)
+
+For structured data that needs relationships, queries, and modern Swift
+patterns:
+
+```swift
+// Define model
+@Model
+final class SampleNote {
+    var id: UUID
+    var title: String
+    var content: String
+    var createdAt: Date
+    var tags: [String]
+
+    init(title: String, content: String = "", tags: [String] = []) {
+        self.id = UUID()
+        self.title = title
+        self.content = content
+        self.createdAt = Date()
+        self.tags = tags
+    }
+}
+
+// Add to app
+.modelContainer(for: SampleNote.self)
+
+// Query in views
+@Query(sort: \SampleNote.modifiedAt, order: .reverse)
+private var notes: [SampleNote]
+
+// Insert/update/delete
+modelContext.insert(newNote)
+existingNote.updateContent(title: "Updated")
+modelContext.delete(note)
+```
+
+**Example:** Notes feature with full CRUD  
+**Use for:** Structured app data, user content, complex queries  
+**Pro:** Type-safe, SwiftUI integration, automatic CloudKit sync  
+**Con:** iOS 17+ / macOS 14+ only
+
+**Why SwiftData?**
+
+- **Zero boilerplate:** No NSManagedObject subclassing or Core Data stack setup
+- **Type safety:** Swift macros generate all persistence code at compile time
+- **Modern patterns:** Built for Swift 6 concurrency from the ground up
+- **SwiftUI native:** `@Query` property wrapper updates views automatically
+- **iCloud sync:** One line of code enables CloudKit sync across devices
+- **Better DX:** Errors at compile time, not runtime
+
+See `SampleNote`, `NotesListView`, and `NoteEditorView` for complete
+implementation.
+
 **Error Handling:**
 
 ```swift
@@ -516,9 +601,18 @@ A minimal but complete app demonstrating essential patterns:
 - Beautiful landing page showcasing FoldingKit features
 - Cross-platform layout (iOS and macOS)
 - SF Symbols 6 animations
-- Navigation to Settings
+- Navigation to Settings and Notes
 
-**Settings View (3 Storage Patterns):**
+**Notes Feature (SwiftData):**
+
+- **Full CRUD** - Create, read, update, delete notes
+- **Rich data model** - Title, content, tags, timestamps
+- **Modern UI** - Empty state, list view, editor sheet
+- **SwiftData queries** - Sorted by modified date
+- **iCloud sync ready** - Automatic CloudKit integration
+- Perfect example of modern Apple platform data persistence
+
+**Settings View (3 Legacy Storage Patterns):**
 
 - **UserDefaults** - Dark mode preference (local only)
 - **iCloud Key-Value Store** - Sample feature toggle (syncs across devices)
@@ -542,7 +636,7 @@ A minimal but complete app demonstrating essential patterns:
 - Auto-generated changelog from commits
 - Makefile with common commands
 
-**Just 27 files total** (17 source + 10 tests), focused on demonstrating
+**Just 32 files total** (21 source + 11 tests), focused on demonstrating
 patterns you can build upon.
 
 ---

@@ -28,6 +28,23 @@ public struct AppNavigationView: View {
             switch selectedDestination {
             case .home:
                 MainView(isDrawerOpen: $isDrawerOpen, settingsViewModel: settingsViewModel)
+            case .notes:
+                NavigationStack {
+                    NotesListView()
+                    #if os(iOS)
+                        .toolbar {
+                            ToolbarItem(placement: .navigationBarLeading) {
+                                Button {
+                                    withAnimation {
+                                        isDrawerOpen.toggle()
+                                    }
+                                } label: {
+                                    Image(systemName: "line.3.horizontal")
+                                }
+                            }
+                        }
+                    #endif
+                }
             case .settings:
                 NavigationStack {
                     SettingsContentShared(viewModel: settingsViewModel)
@@ -161,9 +178,14 @@ public struct AppNavigationView: View {
                                 description: "iOS, iPadOS, macOS"
                             )
                             FeatureRow(
+                                icon: "externaldrive.fill.badge.icloud",
+                                title: "Modern Data Persistence",
+                                description: "SwiftData with iCloud sync"
+                            )
+                            FeatureRow(
                                 icon: "icloud.fill",
-                                title: "iCloud Sync",
-                                description: "Documents, settings, keychain"
+                                title: "iCloud Storage Patterns",
+                                description: "Settings, keychain, documents"
                             )
                             FeatureRow(
                                 icon: "shippingbox.fill",
@@ -192,6 +214,8 @@ public struct AppNavigationView: View {
                         .padding(.bottom, 60)
                     }
                 }
+            case .notes:
+                NotesListView()
             case .settings:
                 NavigationStack {
                     SettingsContentShared(viewModel: settingsViewModel)

@@ -12,7 +12,7 @@ struct SettingsContentShared: View {
         ScrollView {
             VStack(spacing: 24) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("This starter kit demonstrates three storage patterns:")
+                    Text("This starter kit demonstrates four storage patterns:")
                         .font(.callout)
                         .foregroundColor(.secondary)
                     Text("• Local preferences (UserDefaults)")
@@ -22,6 +22,9 @@ struct SettingsContentShared: View {
                         .font(.callout)
                         .foregroundColor(.secondary)
                     Text("• Secure secrets (Keychain with iCloud sync)")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                    Text("• Modern data persistence (SwiftData)")
                         .font(.callout)
                         .foregroundColor(.secondary)
                 }
@@ -226,58 +229,66 @@ struct AddPrivateDataView: View {
     @State private var isSecure = true
 
     var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Sample Private Data")
-                        .font(.title3)
-                        .fontWeight(.semibold)
-
-                    HStack {
-                        if isSecure {
-                            SecureField("Enter secret text", text: $privateData)
-                                .textContentType(.password)
-                                .textFieldStyle(.roundedBorder)
-                        } else {
-                            TextField("Enter secret text", text: $privateData)
-                                .textContentType(.password)
-                                .textFieldStyle(.roundedBorder)
-                        }
-
-                        Button(action: { isSecure.toggle() }) {
-                            Image(systemName: isSecure ? "eye" : "eye.slash")
-                                .foregroundColor(.secondary)
-                        }
-                    }
-
-                    Text("This will be stored securely in the Keychain and sync via iCloud Keychain")
-                        .font(.callout)
-                        .foregroundColor(.secondary)
-                }
-
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Image(systemName: "key.fill")
+                    .font(.title2)
+                    .foregroundColor(.accentColor)
+                Text("Add Private Data")
+                    .font(.headline)
                 Spacer()
+                Button("Cancel") {
+                    presentationMode.wrappedValue.dismiss()
+                }
+                .keyboardShortcut(.cancelAction)
+                Button("Save") {
+                    viewModel.savePrivateData(privateData)
+                    presentationMode.wrappedValue.dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(privateData.isEmpty)
+                .buttonStyle(.borderedProminent)
             }
-            .padding(24)
-            .frame(minWidth: 400, minHeight: 200)
-            .navigationTitle("Add Private Data")
-            #if os(iOS)
-                .navigationBarTitleDisplayMode(.inline)
+            .padding()
+            #if os(macOS)
+                .background(Color(nsColor: .controlBackgroundColor))
+            #else
+                .background(Color(.systemGray6))
             #endif
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Save") {
-                            viewModel.savePrivateData(privateData)
-                            presentationMode.wrappedValue.dismiss()
+
+            Divider()
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Secret Text")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                        HStack {
+                            if isSecure {
+                                SecureField("Enter secret text", text: $privateData)
+                                    .textFieldStyle(.roundedBorder)
+                            } else {
+                                TextField("Enter secret text", text: $privateData)
+                                    .textFieldStyle(.roundedBorder)
+                            }
+
+                            Button(action: { isSecure.toggle() }) {
+                                Image(systemName: isSecure ? "eye" : "eye.slash")
+                                    .foregroundColor(.secondary)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .disabled(privateData.isEmpty)
+                        Text("Stored securely in Keychain and syncs via iCloud Keychain")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
                     }
 
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") {
-                            presentationMode.wrappedValue.dismiss()
-                        }
-                    }
+                    Spacer()
                 }
+                .padding(24)
+            }
         }
+        .frame(minWidth: 500, minHeight: 250)
     }
 }
