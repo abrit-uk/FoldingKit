@@ -1,11 +1,33 @@
 # Documentation
 
-This directory contains planning documents and feature specifications.
+This directory contains planning documents, feature specifications, and guides.
 
 ## Structure
 
-- **`docs/`** - Active planning and work-in-progress documents
-- **`docs/archive/`** - Completed work, historical records, and project evolution
+- **`docs/ai-dev/`** - AI-assisted development planning docs
+- **`docs/ai-dev/completed/`** - Completed development planning docs
+- **`docs/how-to/`** - Implementation and activation guides
+
+## AI Development Planning
+
+### Active Documents
+
+Active planning documents live in `docs/ai-dev/`:
+
+- `enhancements-2025-10-27.md` - Production-ready enhancements (Complete)
+
+### Completed Documents
+
+Completed documents are moved to `docs/ai-dev/completed/`:
+
+- `completed/bootstrap-2025-10-26.md` - Initial FoldingKit transformation
+
+## How-To Guides
+
+Implementation guides for enabling features:
+
+- `how-to/APP_SERVICES.md` - Push notifications, background tasks, universal
+  links
 
 ## Naming Convention
 
@@ -22,33 +44,26 @@ Track status in document frontmatter:
 ```markdown
 # Feature Name
 
-**Date:** 2025-10-27
-**Status:** Planning | In Progress | Complete (archived)
+**Date:** 2025-10-27 **Status:** Planning | In Progress | Complete
 ```
 
 ## Lifecycle
 
-1. **Planning** - Create in `docs/` with status "Planning"
+1. **Planning** - Create in `docs/ai-dev/` with status "Planning"
 2. **In Progress** - Update status and track progress
-3. **Complete** - Update status, move to `docs/archive/`
+3. **Complete** - Update status, move to `docs/ai-dev/completed/`
 
 ## When to Create Planning Docs
 
 **Do create for:**
+
 - Multi-phase features
 - Complex architectural changes
 - Features requiring coordination
 - Work needing stakeholder review
 
 **Don't create for:**
+
 - Simple bug fixes
 - Quick UI tweaks
 - Single-file changes
-
-## Current Active Documents
-
-- `enhancements-2025-10-27.md` - Production-ready enhancements (Planning)
-
-## Archive
-
-- `archive/bootstrap-2025-10-26.md` - Initial project setup (Complete)

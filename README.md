@@ -24,6 +24,7 @@ use as a foundation for your own projects.
 - Four storage patterns (UserDefaults, iCloud Key-Value Store, Keychain,
   SwiftData)
 - Modern data persistence with SwiftData and iCloud sync
+- App services stubs (push notifications, background tasks, universal links)
 - Full accessibility support (VoiceOver, Dynamic Type)
 - Modern localization with String Catalog (Spanish included)
 - Comprehensive testing infrastructure (unit + UI tests)
@@ -142,7 +143,7 @@ FoldingKit/
 │   ├── FoldingKit-Dev.entitlements   # Development capabilities
 │   └── Assets.xcassets/              # Icons, images, colors
 │
-├── Sources/FoldingKitCore/           # Core package (21 files)
+├── Sources/FoldingKitCore/           # Core package (24 files)
 │   ├── FoldingKitCore.swift          # Package entry point
 │   ├── Models/
 │   │   ├── AIProvider.swift          # Storage key enum (Keychain demo)
@@ -150,7 +151,10 @@ FoldingKit/
 │   ├── Services/
 │   │   ├── KeychainManager.swift     # Secure storage
 │   │   ├── SettingsManager.swift     # Settings coordinator
-│   │   └── SettingsStorageManager.swift  # iCloud Key-Value Store
+│   │   ├── SettingsStorageManager.swift  # iCloud Key-Value Store
+│   │   ├── NotificationManager.swift # Push notifications (stub)
+│   │   ├── BackgroundTaskManager.swift # Background tasks (stub)
+│   │   └── DeepLinkManager.swift     # Universal links (stub)
 │   ├── ViewModels/
 │   │   └── SettingsViewModel.swift   # Settings logic (3 storage patterns)
 │   ├── Views/
@@ -190,9 +194,13 @@ FoldingKit/
 │   ├── MacOSUITestCase.swift         # Base test case
 │   └── MacOSBasicAppUITests.swift    # Navigation tests
 │
-├── docs/                             # Feature planning & transformation docs
-│   ├── FOLDINGKIT_TRANSFORMATION_2025-10-26.md  # Transformation history
-│   └── SECURITY_REPORT_2025-10-26.md            # Security audit
+├── docs/                             # Documentation
+│   ├── ai-dev/                       # AI-assisted development docs
+│   │   ├── enhancements-2025-10-27.md       # Enhancement planning
+│   │   └── completed/                        # Completed development docs
+│   ├── how-to/                       # Implementation guides
+│   │   └── APP_SERVICES.md           # App services activation guide
+│   └── README.md                     # Documentation overview
 │
 ├── .cursor/rules/                    # AI development rules
 │   ├── avoid-overconfidence.mdc      # Tool/model knowledge warnings
@@ -218,21 +226,21 @@ FoldingKit/
 
 FoldingKit includes AI development rules in `.cursor/rules/` to help AI
 assistants work effectively with the codebase. For major features, AI assistants
-will automatically create planning docs in `docs/`.
+will automatically create planning docs in `docs/ai-dev/`.
 
 **Example prompt for complex features:**
 
-> Add user authentication with Face ID support. Document the plan in `docs/` and
+> Add user authentication with Face ID support. Document the plan in `docs/ai-dev/` and
 > keep it updated as you implement.
 
-The AI will create `docs/USER_AUTH_2025-10-27.md` (or similar) tracking:
+The AI will create `docs/ai-dev/user-auth-2025-10-27.md` (or similar) tracking:
 
 - Implementation phases
 - Progress checkpoints
 - Architecture decisions
 - Testing strategy
 
-**See:** `docs/FOLDINGKIT_TRANSFORMATION_2025-10-26.md` for a complete example
+**See:** `docs/ai-dev/completed/bootstrap-2025-10-26.md` for a complete example
 of a transformation doc created during FoldingKit's development.
 
 ### Development Commands
@@ -687,7 +695,7 @@ A minimal but complete app demonstrating essential patterns:
 - Auto-generated changelog from commits
 - Makefile with common commands
 
-**Just 32 files total** (21 source + 11 tests), focused on demonstrating
+**Just 35 files total** (24 source + 11 tests), focused on demonstrating
 patterns you can build upon.
 
 ---
@@ -706,20 +714,67 @@ Enable in Xcode: Target → General → Supported Destinations → Add macOS (15
 
 ---
 
+## App Services Integration
+
+FoldingKit includes infrastructure stubs for common iOS/macOS app services. All
+code is commented out to avoid requiring certificates, backend configuration, or
+entitlements in the starter kit.
+
+### Available Services
+
+**Push Notifications** (`NotificationManager.swift`)
+
+- Remote notifications from APNs
+- Device token management
+- Notification handling
+- Fully commented with activation guide
+
+**Background Tasks** (`BackgroundTaskManager.swift`)
+
+- Periodic app refresh (short tasks)
+- Background processing (long tasks)
+- Task scheduling and handling
+- Debugger testing support
+
+**Universal Links** (`DeepLinkManager.swift`)
+
+- Deep linking from web URLs
+- Custom URL schemes
+- Navigation integration
+- URL parsing examples
+
+### How to Enable
+
+Each service stub includes comprehensive inline documentation:
+
+1. **Uncomment implementation** - Remove `/* ... */` blocks
+2. **Add capabilities** - Enable in Xcode project settings
+3. **Configure entitlements** - Add required permissions
+4. **Test integration** - Follow testing guides
+
+See `docs/how-to/APP_SERVICES.md` for detailed activation guides, security
+considerations, and troubleshooting.
+
+**Philosophy:** Services are disabled by default. Enable only what your app
+needs.
+
+---
+
 ## Additional Resources
 
 ### Documentation
 
-- **Active Planning:** `docs/` - Current feature plans and work-in-progress
-- **Project History:** `docs/archive/` - Completed work and project evolution
+- **How-To Guides:** `docs/how-to/` - Implementation guides (app services, etc.)
+- **AI Development:** `docs/ai-dev/` - AI-assisted development planning and history
 - **AI Guidelines:** `.cursor/rules/` - Development patterns and best practices
 
 **Documentation Conventions:**
 
-- Active docs live in `docs/` (e.g., `enhancements-2025-10-27.md`)
-- Completed docs move to `docs/archive/` when done
+- Active AI development docs live in `docs/ai-dev/` 
+- Completed AI development docs move to `docs/ai-dev/completed/` when done
+- How-to guides for features live in `docs/how-to/`
 - Use descriptive names without project prefix
-- Status progression: Planning → In Progress → Complete (archived)
+- Status progression: Planning → In Progress → Complete (move to completed/)
 
 ### Development Tools
 

@@ -44,6 +44,11 @@ public struct MainView: View {
                             description: "Settings, keychain, documents"
                         )
                         FeatureRow(
+                            icon: "app.badge.fill",
+                            title: "App Services Ready",
+                            description: "Push, background tasks, deep links"
+                        )
+                        FeatureRow(
                             icon: "shippingbox.fill",
                             title: "Swift Package Manager",
                             description: "Clean architecture"
