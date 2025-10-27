@@ -512,7 +512,7 @@ GitHub Actions CI workflow fully implemented:
 
 **Features:**
 
-- Automatic code coverage reporting to Codecov
+- Automatic code coverage reporting to Codecov (optional - won't fail build)
 - Format validation with SwiftFormat
 - Build caching for faster runs
 - Timeouts to prevent runaway jobs
