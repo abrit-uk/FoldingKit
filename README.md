@@ -300,14 +300,16 @@ FoldingKit includes a comprehensive CI/CD pipeline with GitHub Actions:
 - Unit tests with code coverage reporting
 - SwiftLint quality checks
 - SwiftFormat validation
-- Separate iOS and macOS UI test runs
 - Smart caching for faster builds
+
+**Note:** UI tests are disabled in CI due to code signing requirements. Unit
+tests provide comprehensive coverage.
 
 **Workflow runs on:**
 
-- macOS 14 runners with latest stable Xcode (16.1+, Swift 6.0)
+- macOS 14 runners with latest stable Xcode (16.2, Swift 6.0)
+- 2 parallel jobs (build+test, lint)
 - Completes in under 10 minutes
-- Parallel jobs for efficiency
 
 **View status:**
 
