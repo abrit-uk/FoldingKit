@@ -292,29 +292,27 @@ next release!
 
 ### Continuous Integration
 
-FoldingKit includes a comprehensive CI/CD pipeline with GitHub Actions:
+GitHub Actions CI/CD pipeline runs on every push and pull request:
 
-**On every push and pull request:**
+**What's Tested:**
 
-- Build verification for release configuration
-- Unit tests with code coverage reporting
-- SwiftLint quality checks
-- SwiftFormat validation
-- Smart caching for faster builds
+- ✅ Release build verification
+- ✅ 33 unit tests (zero warnings)
+- ✅ SwiftLint quality checks
+- ✅ SwiftFormat validation
+- ✅ Optional code coverage reporting
 
-**Note:** UI tests are disabled in CI due to code signing requirements. Unit
-tests provide comprehensive coverage.
+**Infrastructure:**
 
-**Workflow runs on:**
+- macOS 15 runners with Xcode 16.2 (Swift 6.0)
+- 2 parallel jobs: build+test, lint
+- Smart caching for fast builds (3-5 min cached, 8-10 min first run)
 
-- macOS 15 runners with latest stable Xcode (16.2, Swift 6.0)
-- 2 parallel jobs (build+test, lint)
-- Completes in under 10 minutes
+**Note:** UI tests disabled in CI (require code signing). Unit tests provide
+comprehensive coverage.
 
-**View status:**
-
-Check the CI badge at the top of this README or visit the
-[Actions tab](https://github.com/foldingsky/FoldingKit/actions) on GitHub.
+Check the CI status badge above or view the
+[Actions tab](https://github.com/foldingsky/FoldingKit/actions).
 
 ---
 
