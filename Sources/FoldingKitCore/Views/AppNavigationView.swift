@@ -4,8 +4,7 @@ public struct AppNavigationView: View {
     @ObservedObject var settingsViewModel: SettingsViewModel
     @State private var isDrawerOpen = false
     @State private var selectedDestination: DrawerDestination = .home
-    @State private var lastClickedDestination: DrawerDestination?
-    @State private var clickCounter = 0
+    @State private var animationTokens: [DrawerDestination: UUID] = [:]
 
     public init(settingsViewModel: SettingsViewModel) {
         self.settingsViewModel = settingsViewModel
@@ -65,9 +64,8 @@ public struct AppNavigationView: View {
             VStack(spacing: 0) {
                 ForEach(DrawerDestination.allCases, id: \.self) { destination in
                     Button {
-                        lastClickedDestination = destination
+                        triggerAnimation(for: destination)
                         selectedDestination = destination
-                        clickCounter += 1
                         withAnimation {
                             isDrawerOpen = false
                         }
@@ -75,7 +73,7 @@ public struct AppNavigationView: View {
                         HStack {
                             Image(systemName: destination.iconName)
                                 .frame(width: 24)
-                                .symbolEffect(.bounce, value: lastClickedDestination == destination ? clickCounter : 0)
+                                .symbolEffect(.bounce, value: animationTokens[destination])
                             Text(destination.title)
                             Spacer()
                         }
@@ -116,11 +114,9 @@ public struct AppNavigationView: View {
                             NavigationButton(
                                 destination: destination,
                                 isSelected: selectedDestination == destination,
-                                lastClicked: lastClickedDestination,
-                                clickCounter: clickCounter
+                                animationToken: animationTokens[destination]
                             ) {
-                                lastClickedDestination = destination
-                                clickCounter += 1
+                                triggerAnimation(for: destination)
                                 withAnimation(.smooth) {
                                     selectedDestination = destination
                                 }
@@ -209,8 +205,7 @@ public struct AppNavigationView: View {
 struct NavigationButton: View {
     let destination: DrawerDestination
     let isSelected: Bool
-    let lastClicked: DrawerDestination?
-    let clickCounter: Int
+    let animationToken: UUID?
     let action: () -> Void
     @State private var isHovered = false
 
@@ -219,7 +214,7 @@ struct NavigationButton: View {
             HStack {
                 Image(systemName: destination.iconName)
                     .frame(width: 20)
-                    .symbolEffect(.bounce, value: lastClicked == destination ? clickCounter : 0)
+                    .symbolEffect(.bounce, value: animationToken)
                 Text(destination.title)
                     .font(.body)
                 Spacer()
@@ -244,6 +239,18 @@ struct NavigationButton: View {
         .foregroundColor(isSelected ? .accentColor : .primary)
         .onHover { hovering in
             isHovered = hovering
+        }
+    }
+}
+
+extension AppNavigationView {
+    private func triggerAnimation(for destination: DrawerDestination) {
+        for item in DrawerDestination.allCases {
+            if item == destination {
+                animationTokens[item] = UUID()
+            } else {
+                animationTokens[item] = nil
+            }
         }
     }
 }

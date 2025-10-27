@@ -56,25 +56,30 @@ Solutions:
 
 ## Feature Documentation
 
-**For major features/transformations:**
+**For major features:**
 
-Start by creating a planning doc in `docs/FEATURE_NAME_YYYY-MM-DD.md`:
+Create a planning doc in `docs/feature-name-YYYY-MM-DD.md`:
 
-- Document the approach and phases
-- Keep it updated as you work (not just at the end)
-- Serves as both guide and historical record
-- Update progress sections as tasks complete
+- Use descriptive names without project prefix (e.g.,
+  `enhancements-2025-10-27.md` not `FOLDINGKIT_ENHANCEMENTS_2025-10-27.md`)
+- Include status in frontmatter: Planning → In Progress → Complete
+- Document approach, phases, and progress
+- Move to `docs/archive/` when complete
 
-**For quick features:**
+**Doc lifecycle:**
 
-Not every feature needs a separate doc. Use this approach for:
+1. **Planning:** Create in `docs/` with status "Planning"
+2. **In Progress:** Update status, track progress
+3. **Complete:** Update status, move to `docs/archive/`
+
+**Use planning docs for:**
 
 - Multi-phase work
-- Complex transformations
+- Complex features requiring coordination
 - Architectural changes
-- Features that need planning
+- Features needing stakeholder review
 
-Skip it for:
+**Skip planning docs for:**
 
 - Simple bug fixes
 - Quick UI tweaks

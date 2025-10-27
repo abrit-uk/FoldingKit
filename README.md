@@ -563,25 +563,31 @@ Enable in Xcode: Target → General → Supported Destinations → Add macOS (15
 
 ## Additional Resources
 
-**Documentation:**
+### Documentation
 
-- `docs/FOLDINGKIT_TRANSFORMATION_2025-10-26.md` - Complete transformation
-  history
-- `docs/SECURITY_REPORT_2025-10-26.md` - Security audit findings
-- `.cursor/rules/` - AI development guidelines
+- **Active Planning:** `docs/` - Current feature plans and work-in-progress
+- **Project History:** `docs/archive/` - Completed work and project evolution
+- **AI Guidelines:** `.cursor/rules/` - Development patterns and best practices
 
-**Development:**
+**Documentation Conventions:**
 
-- `Makefile` - All build and release commands
-- `.githooks/` - Pre-commit formatting and commit validation
-- `.chglog/` - Changelog generation configuration
-- `scripts/` - Build automation scripts
+- Active docs live in `docs/` (e.g., `enhancements-2025-10-27.md`)
+- Completed docs move to `docs/archive/` when done
+- Use descriptive names without project prefix
+- Status progression: Planning → In Progress → Complete (archived)
 
-**Testing:**
+### Development Tools
 
-- `FoldingKit.xctestplan` - Test configuration
-- `Tests/` - Unit tests with mocks and helpers
-- `UITests/` + `MacOSUITests/` - Cross-platform UI tests
+- **Makefile** - Build, test, lint, format, release commands
+- **Git Hooks** - Pre-commit formatting and commit message validation
+- **Changelog** - Auto-generated from conventional commits (`.chglog/`)
+- **Scripts** - Automation in `scripts/` directory
+
+### Testing Infrastructure
+
+- **Test Plan:** `FoldingKit.xctestplan` - Xcode test configuration
+- **Unit Tests:** `Tests/` - Core logic with mocks and helpers
+- **UI Tests:** `UITests/` (iOS) + `MacOSUITests/` (macOS) with base test cases
 
 ---
 
