@@ -8,14 +8,12 @@ final class KeychainManagerTests: XCTestCase {
     private let testData = "test-secret-12345"
 
     override func setUp() async throws {
-        try await super.setUp()
         mockKeychain = MockKeychainManager()
     }
 
     override func tearDown() async throws {
         mockKeychain.clear()
         mockKeychain = nil
-        try await super.tearDown()
     }
 
     func testStoreAndRetrieveData() throws {

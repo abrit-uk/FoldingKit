@@ -8,8 +8,6 @@ final class SampleNoteTests: XCTestCase {
     var modelContext: ModelContext!
 
     override func setUp() async throws {
-        try await super.setUp()
-
         let schema = Schema([SampleNote.self])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         modelContainer = try ModelContainer(for: schema, configurations: [modelConfiguration])
@@ -19,7 +17,6 @@ final class SampleNoteTests: XCTestCase {
     override func tearDown() async throws {
         modelContainer = nil
         modelContext = nil
-        try await super.tearDown()
     }
 
     func testNoteCreation() {
