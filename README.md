@@ -230,8 +230,8 @@ will automatically create planning docs in `docs/ai-dev/`.
 
 **Example prompt for complex features:**
 
-> Add user authentication with Face ID support. Document the plan in `docs/ai-dev/` and
-> keep it updated as you implement.
+> Add user authentication with Face ID support. Document the plan in
+> `docs/ai-dev/` and keep it updated as you implement.
 
 The AI will create `docs/ai-dev/user-auth-2025-10-27.md` (or similar) tracking:
 
@@ -765,12 +765,13 @@ needs.
 ### Documentation
 
 - **How-To Guides:** `docs/how-to/` - Implementation guides (app services, etc.)
-- **AI Development:** `docs/ai-dev/` - AI-assisted development planning and history
+- **AI Development:** `docs/ai-dev/` - AI-assisted development planning and
+  history
 - **AI Guidelines:** `.cursor/rules/` - Development patterns and best practices
 
 **Documentation Conventions:**
 
-- Active AI development docs live in `docs/ai-dev/` 
+- Active AI development docs live in `docs/ai-dev/`
 - Completed AI development docs move to `docs/ai-dev/completed/` when done
 - How-to guides for features live in `docs/how-to/`
 - Use descriptive names without project prefix

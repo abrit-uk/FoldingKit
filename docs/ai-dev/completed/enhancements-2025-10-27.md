@@ -1,7 +1,7 @@
 # Enhancement Plan
 
 **Date:** 2025-10-27  
-**Status:** In Progress  
+**Status:** Complete  
 **Goal:** Transform FoldingKit into a production-grade iOS/macOS starter kit
 with best practices, modern patterns, and comprehensive tooling.
 
@@ -15,7 +15,7 @@ includes rationale, implementation plan, and success criteria.
 
 ### Status Summary
 
-**Progress:** 5 of 6 features complete (83%)
+**Progress:** 6 of 6 features complete (100%) ✅
 
 - ✅ **#1 Tame Actor Warnings** - COMPLETE
   - Zero warnings in Swift 6 strict concurrency mode
@@ -37,9 +37,10 @@ includes rationale, implementation plan, and success criteria.
   - GitHub Actions workflow (macOS 15, Xcode 16.2)
   - Build + 33 tests + lint jobs
   - Status badges and documentation
-- ⏸️ **#6 App Services Stubs** - PENDING
+- ✅ **#6 App Services Stubs** - COMPLETE
   - Push notifications, background tasks, deep linking
   - Commented infrastructure for easy enablement
+  - Comprehensive documentation with activation guides
 
 ---
 
@@ -645,7 +646,7 @@ GitHub Actions CI workflow fully implemented and tested successfully.
 
 ---
 
-## 6. App Services Integration Stubs ⏸️ PENDING
+## 6. App Services Integration Stubs ✅ COMPLETE
 
 ### What This Adds
 
@@ -794,11 +795,60 @@ Create `docs/APP_SERVICES.md`:
 
 ### Success Criteria
 
-- ✅ All stub files compile (with code commented)
-- ✅ Clear documentation on enabling each service
-- ✅ Proper entitlements configuration shown
-- ✅ Zero impact on starter kit until enabled
-- ✅ Easy to uncomment and use
+- ✅ All stub files compile (with code commented) - COMPLETE
+- ✅ Clear documentation on enabling each service - COMPLETE
+- ✅ Proper entitlements configuration shown - COMPLETE
+- ✅ Zero impact on starter kit until enabled - COMPLETE
+- ✅ Easy to uncomment and use - COMPLETE
+
+### Status: COMPLETE ✅
+
+**Implementation Summary:**
+
+Three app service stubs implemented with comprehensive inline documentation:
+
+**NotificationManager.swift:**
+- Push notification infrastructure (APNs)
+- Device token management
+- Authorization flow
+- Notification handling
+- Complete activation guide in comments
+
+**BackgroundTaskManager.swift:**
+- App refresh tasks (short-duration)
+- Processing tasks (long-duration)
+- Task scheduling and rescheduling
+- Expiration handlers
+- Debugger testing commands
+
+**DeepLinkManager.swift:**
+- Universal links (HTTPS URLs)
+- Custom URL schemes
+- URL parsing and routing
+- Navigation integration
+- Example implementations
+
+**Documentation:**
+- `docs/how-to/APP_SERVICES.md` - Comprehensive 600+ line guide
+- Step-by-step activation instructions
+- Security considerations
+- Testing procedures
+- Troubleshooting tips
+- Common issues and solutions
+
+**Developer Experience:**
+- All code commented out (zero runtime impact)
+- No certificates or backend required in starter kit
+- Enable only what you need
+- Swift 6 concurrency compliant (Sendable)
+- Marketing screen updated with "App Services Ready"
+- README updated with complete documentation
+
+**Build Status:**
+- ✅ All 33 tests still passing
+- ✅ Zero build errors
+- ✅ Zero warnings
+- ✅ Swift 6 strict concurrency compliance
 
 ---
 
@@ -816,8 +866,8 @@ Create `docs/APP_SERVICES.md`:
 
 ### Priority 3 (Production Ready)
 
-5. **Accessibility & Localization** - App Store requirements
-6. **App Services Stubs** - Advanced features
+5. ✅ **Accessibility & Localization** - App Store requirements - COMPLETE
+6. ✅ **App Services Stubs** - Advanced features - COMPLETE
 
 ---
 
@@ -833,10 +883,10 @@ Create `docs/APP_SERVICES.md`:
 | SwiftUI Previews      | 1 hour         | ✅ Done |
 | Accessibility Audit   | 1 hour         | ✅ Done |
 | Localization Setup    | 1 hour         | ✅ Done |
-| App Services Stubs    | 1 hour         | Pending |
+| App Services Stubs    | 1.5 hours      | ✅ Done |
 | Documentation Updates | 1 hour         | ✅ Done |
 
-**Completed:** 7.5 hours | **Remaining:** 1 hour
+**Completed:** 9.5 hours | **Remaining:** 0 hours
 
 ---
 
@@ -890,7 +940,6 @@ Create `docs/APP_SERVICES.md`:
 
 - [ ] Manual QA on iOS simulator
 - [ ] Manual QA on macOS
-- [ ] App Services stubs (optional)
 - [ ] Ready for GitHub release
 
 ---
@@ -926,22 +975,21 @@ No! You just need to:
 
 ## Next Steps
 
-### ✅ Completed (Priority 1 & 2)
+### ✅ All Features Complete
 
-1. ~~Actor warnings + SwiftData~~ - DONE
-2. ~~CI/CD~~ - DONE
-
-### 📋 Remaining (Priority 3)
-
-3. **App Services Stubs** (Priority 3, Optional)
-   - Commented infrastructure for push, background, deep links
-   - Easy to enable when needed
+1. ~~Actor warnings~~ - DONE
+2. ~~SwiftData Integration~~ - DONE
+3. ~~CI/CD~~ - DONE
+4. ~~SwiftUI Previews~~ - DONE
+5. ~~Accessibility & Localization~~ - DONE
+6. ~~App Services Stubs~~ - DONE
 
 ### 🎯 For Release
 
 - Manual QA on iOS and macOS
 - VoiceOver and Dynamic Type testing
 - Update version and create release tag
+- Move this planning doc to docs/ai-dev/completed/
 
 ---
 
@@ -957,14 +1005,22 @@ FoldingKit now includes:
 - ✅ GitHub Actions CI/CD (build + test + lint)
 - ✅ Professional status badges and documentation
 - ✅ Four storage patterns (UserDefaults, iCloud KV, Keychain, SwiftData)
+- ✅ App services stubs (push notifications, background tasks, universal links)
 - ✅ Comprehensive SwiftUI Previews (13+ previews across all major views)
 - ✅ Full accessibility support (VoiceOver + Dynamic Type)
 - ✅ Modern localization with Spanish translations
 
 **What's Next:**
 
-Only optional App Services stubs remain. FoldingKit is now a production-ready
-starter kit with professional accessibility and internationalization support.
+All planned enhancements complete! FoldingKit is now a production-ready starter
+kit with comprehensive features, professional tooling, and extensive
+documentation.
 
-**Current State:** Production-ready, accessible, internationalized starter kit
-✨
+**Current State:** Production-ready, feature-complete starter kit ready for App
+Store submission ✨
+
+**Ready for:**
+- Manual QA and final testing
+- Version tagging and release
+- GitHub public release
+- App Store submission (after customization)

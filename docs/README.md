@@ -14,13 +14,15 @@ This directory contains planning documents, feature specifications, and guides.
 
 Active planning documents live in `docs/ai-dev/`:
 
-- `enhancements-2025-10-27.md` - Production-ready enhancements (Complete)
+- None currently - All planned enhancements complete!
 
 ### Completed Documents
 
 Completed documents are moved to `docs/ai-dev/completed/`:
 
 - `completed/bootstrap-2025-10-26.md` - Initial FoldingKit transformation
+- `completed/enhancements-2025-10-27.md` - Production-ready enhancements (6
+  features)
 
 ## How-To Guides
 
