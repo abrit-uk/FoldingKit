@@ -66,9 +66,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Mint
+      - name: Install Tools
         run: |
-          brew install mint
+          brew install mint swiftlint
 
       - name: Cache Mint
         uses: actions/cache@v4
@@ -83,7 +83,7 @@ jobs:
 
       - name: Check SwiftFormat
         run: |
-          mint run swiftformat --lint Sources Tests
+          mint run swiftformat --lint Sources Tests FoldingKit
 
   ui-tests-ios:
     name: UI Tests (iOS)
