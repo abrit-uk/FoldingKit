@@ -63,9 +63,9 @@ public enum DrawerDestination: String, CaseIterable {
 
     public var title: String {
         switch self {
-        case .home: "Home"
-        case .notes: "Notes"
-        case .settings: "Settings"
+        case .home: String(localized: "Home", bundle: .module)
+        case .notes: String(localized: "Notes", bundle: .module)
+        case .settings: String(localized: "Settings", bundle: .module)
         }
     }
 

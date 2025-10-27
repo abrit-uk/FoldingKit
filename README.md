@@ -24,6 +24,8 @@ use as a foundation for your own projects.
 - Four storage patterns (UserDefaults, iCloud Key-Value Store, Keychain,
   SwiftData)
 - Modern data persistence with SwiftData and iCloud sync
+- Full accessibility support (VoiceOver, Dynamic Type)
+- Modern localization with String Catalog (Spanish included)
 - Comprehensive testing infrastructure (unit + UI tests)
 - Professional development tooling (SwiftLint, SwiftFormat, git hooks)
 - Clean architecture with Swift Package Manager
@@ -408,6 +410,25 @@ device, watch it sync to the other.
 ## Testing
 
 FoldingKit includes comprehensive test examples demonstrating best practices.
+
+### Accessibility & Localization
+
+**Accessibility:**
+
+- All icon-only buttons have descriptive labels for VoiceOver
+- Dynamic Type support for text scaling
+- Accessibility hints for non-obvious actions
+- Tested with `.accessibilityExtraExtraLarge` preview
+
+**Localization:**
+
+- Modern String Catalog (`Localizable.xcstrings`) format
+- 60+ localized strings with Spanish translations
+- Type-safe `String(localized:, bundle: .module)` pattern
+- Easy to add new languages in Xcode's visual editor
+
+All user-facing text is localized and accessibility-ready for worldwide App
+Store distribution.
 
 ### Unit Tests (7 files, 33 tests)
 

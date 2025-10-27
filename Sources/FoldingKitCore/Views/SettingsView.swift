@@ -8,7 +8,7 @@ public struct SettingsView: View {
     public var body: some View {
         NavigationView {
             SettingsContentShared(viewModel: viewModel)
-                .navigationTitle("Settings")
+                .navigationTitle(String(localized: "Settings", bundle: .module))
         }
     }
 }

@@ -23,6 +23,9 @@ let package = Package(
             name: "FoldingKitCore",
             dependencies: [
                 .product(name: "MarkdownUI", package: "swift-markdown-ui")
+            ],
+            resources: [
+                .process("Resources")
             ]
         ),
         .testTarget(
