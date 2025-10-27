@@ -499,7 +499,7 @@ GitHub Actions CI workflow fully implemented:
 **Workflow Configuration:**
 
 - `.github/workflows/ci.yml` with 2 parallel jobs
-- Runs on macOS 14 with latest stable Xcode (16.1+, Swift 6.0)
+- Runs on macOS 15 with latest stable Xcode (16.2, Swift 6.0)
 - Uses `maxim-lobanov/setup-xcode` action with `latest-stable` for automatic
   version selection
 - Smart caching for Swift packages and Mint tools
@@ -532,6 +532,12 @@ GitHub Actions CI workflow fully implemented:
 - Added `format-check` command for CI mode
 - Supports both direct swiftformat and mint-based installation
 - Used by lint job in CI workflow
+
+**Platform Requirements:**
+
+- Requires macOS 15 runners due to SF Symbols 6 and modern SwiftUI features
+- macOS 14 runners fail with "Symbol not found" errors for Symbols framework
+- GitHub Actions macos-15 runners provide macOS 15 Sequoia with Xcode 16.2
 
 **UI Tests:**
 
