@@ -508,8 +508,8 @@ GitHub Actions CI workflow fully implemented:
 **Jobs:**
 
 1. **build-and-test** - Swift build + unit tests + coverage
-2. **lint** - SwiftLint quality checks
-3. **ui-tests-ios** - iOS simulator UI tests (iPhone 15 Pro)
+2. **lint** - SwiftLint quality checks + SwiftFormat validation
+3. **ui-tests-ios** - iOS simulator UI tests (iPhone 15 Pro, iOS 18)
 4. **ui-tests-macos** - macOS UI tests
 
 **Features:**
@@ -519,6 +519,7 @@ GitHub Actions CI workflow fully implemented:
 - Separate iOS and macOS UI test runs
 - Build caching for faster runs
 - Timeouts to prevent runaway jobs
+- No test plan required - scheme-based testing
 
 **README Updates:**
 

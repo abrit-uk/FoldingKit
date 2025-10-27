@@ -113,15 +113,13 @@ jobs:
         run: |
           xcodebuild build-for-testing \
             -scheme FoldingKit \
-            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2' \
-            -testPlan FoldingKit
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=18.0'
 
       - name: Run UI Tests
         run: |
           xcodebuild test-without-building \
             -scheme FoldingKit \
-            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2' \
-            -testPlan FoldingKit \
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=18.0' \
             -only-testing:UITests
 
   ui-tests-macos:
@@ -152,13 +150,11 @@ jobs:
         run: |
           xcodebuild build-for-testing \
             -scheme FoldingKit \
-            -destination 'platform=macOS' \
-            -testPlan FoldingKit
+            -destination 'platform=macOS'
 
       - name: Run UI Tests
         run: |
           xcodebuild test-without-building \
             -scheme FoldingKit \
             -destination 'platform=macOS' \
-            -testPlan FoldingKit \
             -only-testing:MacOSUITests
