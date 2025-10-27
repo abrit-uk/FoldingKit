@@ -499,7 +499,7 @@ GitHub Actions CI workflow fully implemented:
 **Workflow Configuration:**
 
 - `.github/workflows/ci.yml` with 4 parallel jobs
-- Runs on macOS 14 with Xcode 15.2
+- Runs on macOS 14 with Xcode 16.0 (Swift 6.0)
 - Smart caching for Swift packages and Mint tools
 - Concurrency control to cancel outdated runs
 
