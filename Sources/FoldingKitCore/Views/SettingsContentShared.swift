@@ -30,6 +30,8 @@ struct SettingsContentShared: View {
                 .background(Color.accentColor.opacity(0.1))
                 .cornerRadius(12)
 
+                Divider()
+
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Appearance")
                         .font(.title2)
@@ -56,6 +58,8 @@ struct SettingsContentShared: View {
                 .background(Color(.controlBackgroundColor))
                 .cornerRadius(12)
 
+                Divider()
+
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Sample Feature")
                         .font(.title2)
@@ -79,6 +83,8 @@ struct SettingsContentShared: View {
                 .padding()
                 .background(Color(.controlBackgroundColor))
                 .cornerRadius(12)
+
+                Divider()
 
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Private Data")
@@ -104,6 +110,8 @@ struct SettingsContentShared: View {
                 .padding()
                 .background(Color(.controlBackgroundColor))
                 .cornerRadius(12)
+
+                Divider()
 
                 VStack(alignment: .leading, spacing: 16) {
                     Text("About")
@@ -132,6 +140,8 @@ struct SettingsContentShared: View {
                 .padding()
                 .background(Color(.controlBackgroundColor))
                 .cornerRadius(12)
+
+                Divider()
 
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Feedback / Support")

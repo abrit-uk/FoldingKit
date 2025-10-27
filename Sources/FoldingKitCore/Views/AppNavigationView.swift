@@ -4,6 +4,8 @@ public struct AppNavigationView: View {
     @ObservedObject var settingsViewModel: SettingsViewModel
     @State private var isDrawerOpen = false
     @State private var selectedDestination: DrawerDestination = .home
+    @State private var lastClickedDestination: DrawerDestination?
+    @State private var clickCounter = 0
 
     public init(settingsViewModel: SettingsViewModel) {
         self.settingsViewModel = settingsViewModel
@@ -63,7 +65,9 @@ public struct AppNavigationView: View {
             VStack(spacing: 0) {
                 ForEach(DrawerDestination.allCases, id: \.self) { destination in
                     Button {
+                        lastClickedDestination = destination
                         selectedDestination = destination
+                        clickCounter += 1
                         withAnimation {
                             isDrawerOpen = false
                         }
@@ -71,6 +75,7 @@ public struct AppNavigationView: View {
                         HStack {
                             Image(systemName: destination.iconName)
                                 .frame(width: 24)
+                                .symbolEffect(.bounce, value: lastClickedDestination == destination ? clickCounter : 0)
                             Text(destination.title)
                             Spacer()
                         }
@@ -91,7 +96,6 @@ public struct AppNavigationView: View {
                     .foregroundColor(.secondary)
                 Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
                     .font(.caption)
-                    .foregroundColor(.secondary)
             }
             .padding(.bottom, 20)
         }
@@ -109,27 +113,18 @@ public struct AppNavigationView: View {
 
                     VStack(spacing: 4) {
                         ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                            Button {
+                            NavigationButton(
+                                destination: destination,
+                                isSelected: selectedDestination == destination,
+                                lastClicked: lastClickedDestination,
+                                clickCounter: clickCounter
+                            ) {
+                                lastClickedDestination = destination
+                                clickCounter += 1
                                 withAnimation(.smooth) {
                                     selectedDestination = destination
                                 }
-                            } label: {
-                                HStack {
-                                    Image(systemName: destination.iconName)
-                                        .frame(width: 20)
-                                        .symbolEffect(.bounce, value: selectedDestination == destination)
-                                    Text(destination.title)
-                                        .font(.body)
-                                    Spacer()
-                                }
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 8)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(selectedDestination == destination ? Color.accentColor.opacity(0.15) : Color
-                                    .clear)
-                                .cornerRadius(8)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                     .padding(.horizontal, 12)
@@ -209,4 +204,46 @@ public struct AppNavigationView: View {
             }
         }
     #endif
+}
+
+struct NavigationButton: View {
+    let destination: DrawerDestination
+    let isSelected: Bool
+    let lastClicked: DrawerDestination?
+    let clickCounter: Int
+    let action: () -> Void
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: destination.iconName)
+                    .frame(width: 20)
+                    .symbolEffect(.bounce, value: lastClicked == destination ? clickCounter : 0)
+                Text(destination.title)
+                    .font(.body)
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                Group {
+                    if isSelected {
+                        Color.accentColor.opacity(0.15)
+                    } else if isHovered {
+                        Color.accentColor.opacity(0.08)
+                    } else {
+                        Color.clear
+                    }
+                }
+            )
+            .cornerRadius(8)
+        }
+        .buttonStyle(.plain)
+        .foregroundColor(isSelected ? .accentColor : .primary)
+        .onHover { hovering in
+            isHovered = hovering
+        }
+    }
 }

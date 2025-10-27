@@ -14,12 +14,9 @@ public struct MainView: View {
             ScrollView {
                 VStack(spacing: 40) {
                     VStack(spacing: 16) {
-                        AdaptiveLogoView(height: 100)
-                            .padding(.top, 40)
-
                         Text("FoldingKit")
                             .font(.system(size: 44, weight: .bold, design: .rounded))
-
+                            .padding(.top, 40)
                         Text("iOS & macOS Starter Kit")
                             .font(.title2)
                             .foregroundColor(.secondary)
@@ -50,7 +47,7 @@ public struct MainView: View {
                         FeatureRow(
                             icon: "hammer.fill",
                             title: "Development Tooling",
-                            description: "SwiftLint, SwiftFormat, git hooks"
+                            description: "SwiftLint, SwiftFormat"
                         )
                     }
                     .padding(.horizontal)
@@ -80,7 +77,6 @@ public struct MainView: View {
                     VStack(spacing: 12) {
                         Link("View on GitHub", destination: URL(string: "https://github.com/foldingsky/FoldingKit")!)
                         Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                            .foregroundColor(.secondary)
                     }
                     .padding(.bottom, 40)
                 }
@@ -98,12 +94,6 @@ public struct MainView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            #else
-            .toolbar {
-                ToolbarItem(placement: .automatic) {
-                    EmptyView()
-                }
-            }
             #endif
         }
     }
@@ -122,11 +112,8 @@ struct FeatureRow: View {
                 .frame(width: 32)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.headline)
-                Text(description)
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
+                Text(title).font(.headline)
+                Text(description).font(.subheadline).foregroundColor(.secondary)
             }
         }
     }

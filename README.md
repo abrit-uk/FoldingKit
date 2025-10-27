@@ -235,26 +235,46 @@ make changelog      # Generate CHANGELOG.md
 make release        # Create release
 ```
 
-### Git Hooks
+### Git Hooks & Automation
 
-Hooks run automatically on commit:
+Hooks run automatically on commit (installed via `make setup`):
 
-- **pre-commit:** Auto-formats and lint-fixes Swift files
-- **commit-msg:** Validates conventional commit format
+**pre-commit:**
 
-**Format:**
+- Auto-formats Swift files with SwiftFormat
+- Auto-fixes linting issues with SwiftLint
+- Ensures code quality before commit
+
+**commit-msg:**
+
+- Validates conventional commit format
+- Required for automatic changelog generation
+
+**Conventional Commit Format:**
 
 ```
 <type>(<scope>): <description>
 
 Examples:
   feat: add new feature
-  fix(chat): resolve bug
+  fix(settings): resolve dark mode bug
   docs: update README
 ```
 
-Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`,
+**Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`,
 `ci`, `build`, `revert`
+
+### Changelog Generation
+
+CHANGELOG.md is auto-generated from conventional commits:
+
+```bash
+make changelog      # Generate from all commits
+make release        # Auto-generate changelog + create git tag
+```
+
+**Important:** Never manually edit `CHANGELOG.md` - it will be overwritten on
+next release!
 
 ---
 
@@ -332,7 +352,11 @@ device, watch it sync to the other.
 
 ## Testing
 
-### Unit Tests
+FoldingKit includes comprehensive test examples demonstrating best practices.
+
+### Unit Tests (6 files, 25 tests)
+
+Tests for all three storage patterns:
 
 ```swift
 @MainActor
@@ -349,25 +373,29 @@ final class YourViewModelTests: XCTestCase {
 }
 ```
 
-### UI Tests
+**Run tests:**
+
+```bash
+make test           # Run all unit tests
+swift test          # SPM test command
+```
+
+### UI Tests (4 files)
+
+iOS and macOS UI test examples with helper methods:
 
 ```swift
-final class YourUITests: XCTestCase {
-    var app: XCUIApplication!
-
-    override func setUp() {
-        app = XCUIApplication()
-        app.launchArguments = ["UI_MOCK_API", "RESET_STATE"]
-        app.launch()
+final class YourUITests: iOSUITestCase {
+    func testNavigation() {
+        navigateToSettings()  // Helper method
+        assertElementExists(app.navigationBars["Settings"])
     }
 }
 ```
 
 **Launch arguments:**
 
-- `UI_MOCK_API` - Mock API responses
-- `RESET_STATE` - Clear all data
-- `UI_ENABLE_CHAT` - Provide dummy API key
+- `RESET_STATE` - Clear all data for fresh test state
 
 ---
 
@@ -487,6 +515,7 @@ A minimal but complete app demonstrating essential patterns:
 
 - Beautiful landing page showcasing FoldingKit features
 - Cross-platform layout (iOS and macOS)
+- SF Symbols 6 animations
 - Navigation to Settings
 
 **Settings View (3 Storage Patterns):**
@@ -494,15 +523,27 @@ A minimal but complete app demonstrating essential patterns:
 - **UserDefaults** - Dark mode preference (local only)
 - **iCloud Key-Value Store** - Sample feature toggle (syncs across devices)
 - **Keychain** - Private data storage (encrypted, syncs via iCloud Keychain)
+- Card-based layout with dividers
+- Professional typography
 
 **Navigation:**
 
-- iOS: Drawer pattern with swipe gestures
-- macOS: Sidebar navigation
+- iOS: Drawer pattern with swipe gestures and animations
+- macOS: Sidebar navigation with hover effects
+- SF Symbols 6 bounce animations on click
 - Adaptive layouts for each platform
 
-**Just 17 core source files + 10 test files**, focused on demonstrating patterns
-you can build upon.
+**Development Tools:**
+
+- Automatic code formatting (SwiftFormat)
+- Automatic linting (SwiftLint)
+- Git hooks (pre-commit + commit-msg)
+- Conventional commits enforced
+- Auto-generated changelog from commits
+- Makefile with common commands
+
+**Just 27 files total** (17 source + 10 tests), focused on demonstrating
+patterns you can build upon.
 
 ---
 
@@ -517,6 +558,30 @@ Native macOS app with:
 - Menu bar integration
 
 Enable in Xcode: Target → General → Supported Destinations → Add macOS (15.0+)
+
+---
+
+## Additional Resources
+
+**Documentation:**
+
+- `docs/FOLDINGKIT_TRANSFORMATION_2025-10-26.md` - Complete transformation
+  history
+- `docs/SECURITY_REPORT_2025-10-26.md` - Security audit findings
+- `.cursor/rules/` - AI development guidelines
+
+**Development:**
+
+- `Makefile` - All build and release commands
+- `.githooks/` - Pre-commit formatting and commit validation
+- `.chglog/` - Changelog generation configuration
+- `scripts/` - Build automation scripts
+
+**Testing:**
+
+- `FoldingKit.xctestplan` - Test configuration
+- `Tests/` - Unit tests with mocks and helpers
+- `UITests/` + `MacOSUITests/` - Cross-platform UI tests
 
 ---
 
