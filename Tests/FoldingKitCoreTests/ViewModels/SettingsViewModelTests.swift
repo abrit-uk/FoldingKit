@@ -7,7 +7,6 @@ final class SettingsViewModelTests: XCTestCase {
     var mockKeychain: MockKeychainManager!
 
     override func setUp() async throws {
-        try await super.setUp()
         TestHelpers.cleanupAllTestData()
         mockKeychain = MockKeychainManager()
         viewModel = SettingsViewModel(keychain: mockKeychain)
@@ -18,7 +17,6 @@ final class SettingsViewModelTests: XCTestCase {
         mockKeychain.clear()
         viewModel = nil
         mockKeychain = nil
-        try await super.tearDown()
     }
 
     func testDarkModePreferenceDefaultsToSystem() {

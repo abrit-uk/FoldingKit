@@ -7,14 +7,12 @@ final class SettingsStorageManagerTests: XCTestCase {
     let testKey = "test_key"
 
     override func setUp() async throws {
-        try await super.setUp()
         storage = SettingsStorageManager.shared
         UserDefaults.standard.removeObject(forKey: testKey)
     }
 
     override func tearDown() async throws {
         UserDefaults.standard.removeObject(forKey: testKey)
-        try await super.tearDown()
     }
 
     func testSetAndGetString() {

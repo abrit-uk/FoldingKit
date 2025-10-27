@@ -7,7 +7,6 @@ final class SettingsManagerTests: XCTestCase {
     var settingsStorage: SettingsStorageManager!
 
     override func setUp() async throws {
-        try await super.setUp()
         settingsStorage = SettingsStorageManager.shared
         settingsManager = SettingsManager.shared
         TestHelpers.cleanupSettings()
@@ -15,7 +14,6 @@ final class SettingsManagerTests: XCTestCase {
 
     override func tearDown() async throws {
         TestHelpers.cleanupSettings()
-        try await super.tearDown()
     }
 
     func testInitialDefaultValues() {
