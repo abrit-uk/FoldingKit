@@ -78,9 +78,8 @@ public struct MainView: View {
                     }
 
                     VStack(spacing: 12) {
-                        Link("GitHub", destination: URL(string: "https://github.com/foldingsky/FoldingKit")!)
-                        Text("Built with ❤️ by Folding Sky")
-                            .font(.caption)
+                        Link("View on GitHub", destination: URL(string: "https://github.com/foldingsky/FoldingKit")!)
+                        Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
                             .foregroundColor(.secondary)
                     }
                     .padding(.bottom, 40)
@@ -99,6 +98,12 @@ public struct MainView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
+            #else
+            .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    EmptyView()
+                }
+            }
             #endif
         }
     }

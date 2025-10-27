@@ -86,11 +86,11 @@ public struct AppNavigationView: View {
             Spacer()
 
             VStack(spacing: 8) {
-                Text("Starter Kit")
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
                 Text("Version \(AppVersion.version)")
-                    .font(.caption2)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                    .font(.caption)
                     .foregroundColor(.secondary)
             }
             .padding(.bottom, 20)
@@ -101,31 +101,44 @@ public struct AppNavigationView: View {
         private var macOSView: some View {
             NavigationSplitView {
                 VStack(spacing: 0) {
-                    VStack(spacing: 12) {
-                        AdaptiveLogoView(height: 60)
-                            .padding(.top, 20)
-
-                        Text("FoldingKit")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 20)
+                    AdaptiveLogoView(height: 80)
+                        .padding(.top, 30)
+                        .padding(.bottom, 20)
 
                     Spacer()
 
-                    List(selection: $selectedDestination) {
+                    VStack(spacing: 4) {
                         ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                            NavigationLink(value: destination) {
-                                Label(destination.title, systemImage: destination.iconName)
+                            Button {
+                                withAnimation(.smooth) {
+                                    selectedDestination = destination
+                                }
+                            } label: {
+                                HStack {
+                                    Image(systemName: destination.iconName)
+                                        .frame(width: 20)
+                                        .symbolEffect(.bounce, value: selectedDestination == destination)
+                                    Text(destination.title)
+                                        .font(.body)
+                                    Spacer()
+                                }
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(selectedDestination == destination ? Color.accentColor.opacity(0.15) : Color
+                                    .clear)
+                                .cornerRadius(8)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
-                    .listStyle(.sidebar)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 20)
                 }
+                .frame(width: 220)
             } detail: {
                 detailView
-                    .frame(minWidth: 600, minHeight: 400)
+                    .frame(minWidth: 700, minHeight: 500)
             }
             .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
         }
@@ -137,12 +150,11 @@ public struct AppNavigationView: View {
                 ScrollView {
                     VStack(spacing: 40) {
                         VStack(spacing: 16) {
-                            AdaptiveLogoView(height: 100)
-                                .padding(.top, 40)
                             Text("FoldingKit")
-                                .font(.system(size: 44, weight: .bold, design: .rounded))
+                                .font(.system(size: 48, weight: .bold, design: .rounded))
+                                .padding(.top, 60)
                             Text("iOS & macOS Starter Kit")
-                                .font(.title2)
+                                .font(.title)
                                 .foregroundColor(.secondary)
                         }
 
@@ -177,12 +189,16 @@ public struct AppNavigationView: View {
                         .padding(.horizontal)
 
                         VStack(spacing: 12) {
-                            Link("GitHub", destination: URL(string: "https://github.com/foldingsky/FoldingKit")!)
-                            Text("Built with ❤️ by Folding Sky")
-                                .font(.caption)
+                            Link(
+                                "View on GitHub",
+                                destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
+                            )
+                            .font(.body)
+                            Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                                .font(.body)
                                 .foregroundColor(.secondary)
                         }
-                        .padding(.bottom, 40)
+                        .padding(.bottom, 60)
                     }
                 }
             case .settings:

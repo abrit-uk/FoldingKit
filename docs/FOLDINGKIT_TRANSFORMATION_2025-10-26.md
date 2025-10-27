@@ -1357,3 +1357,36 @@ A minimal iOS/macOS starter kit demonstrating:
 ---
 
 **Remember: NO GIT COMMITS OR PUSHES - User handles all git operations**
+
+**macOS UI Polish:**
+
+- ✅ Removed "FoldingKit" title from sidebar
+- ✅ Moved Home/Settings to bottom of sidebar (logo at top, nav at bottom)
+- ✅ Increased all fonts in Settings (title2 headers, body/callout text)
+- ✅ Fixed Dark Mode picker (.labelsHidden() removes duplicate label)
+- ✅ Settings sections now use cards with backgrounds for better organization
+- ✅ Removed "FoldingKit" from Home navigation bar (macOS)
+- ✅ Removed logo from Home content area (cleaner design)
+- ✅ Increased footer font sizes (body/subheadline, no more tiny fonts)
+- ✅ Better visual hierarchy and spacing throughout
+- ✅ Sidebar width: 220px for better proportions
+- ✅ Content minWidth: 700px for better layout
+
+**All Issues Resolved:**
+- Build: 0.60s, zero warnings
+- Tests: 25 passing
+- Visual design: Professional and polished
+- macOS: Clean sidebar, proper fonts, card-based Settings
+
+**Final Polish:**
+
+- ✅ Modal: Increased padding to 24pt, minWidth 400px, minHeight 200px
+- ✅ Modal: Better text field styling (.roundedBorder)
+- ✅ Modal: Larger fonts (title3, callout)
+- ✅ Animations: Added SF Symbols 6 .symbolEffect(.bounce) on nav buttons
+- ✅ Animations: Smooth transitions with .smooth animation
+- ✅ Footer: Removed "Built with ❤️" (outdated)
+- ✅ Footer: Now "Built by Folding Sky" as clickable link
+- ✅ Footer: Updated on iOS drawer, macOS sidebar, and both Home views
+- ✅ Professional, modern design throughout
+

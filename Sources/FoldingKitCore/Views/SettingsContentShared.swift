@@ -9,77 +9,84 @@ struct SettingsContentShared: View {
     }
 
     var body: some View {
-        List {
-            Section {
-                Text("This starter kit demonstrates three storage patterns:")
-                    .font(.caption).foregroundColor(.secondary)
-                Text("• Local preferences (UserDefaults)")
-                    .font(.caption).foregroundColor(.secondary)
-                Text("• Synced settings (iCloud Key-Value Store)")
-                    .font(.caption).foregroundColor(.secondary)
-                Text("• Secure secrets (Keychain with iCloud sync)")
-                    .font(.caption).foregroundColor(.secondary)
-            }
-
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Appearance")
-                        .font(.title3)
-                        .fontWeight(.semibold)
-
-                    Text("Saving locally")
-                        .font(.caption)
+        ScrollView {
+            VStack(spacing: 24) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("This starter kit demonstrates three storage patterns:")
+                        .font(.callout)
                         .foregroundColor(.secondary)
-
-                    HStack {
-                        Text("Dark Mode")
-                        Spacer()
-                        Picker("Dark Mode", selection: $viewModel.darkModePreference) {
-                            ForEach(DarkModePreference.allCases, id: \.self) { preference in
-                                Text(preference.displayName).tag(preference)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(width: 200)
-                    }
-
-                    Text("Stored in UserDefaults (this device only)")
-                        .font(.caption)
+                    Text("• Local preferences (UserDefaults)")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                    Text("• Synced settings (iCloud Key-Value Store)")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                    Text("• Secure secrets (Keychain with iCloud sync)")
+                        .font(.callout)
                         .foregroundColor(.secondary)
                 }
-                .padding(.vertical, 4)
-            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color.accentColor.opacity(0.1))
+                .cornerRadius(12)
 
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Appearance")
+                        .font(.title2)
+                        .fontWeight(.bold)
+
+                    Text("Saving locally")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+
+                    Picker("Dark Mode", selection: $viewModel.darkModePreference) {
+                        ForEach(DarkModePreference.allCases, id: \.self) { preference in
+                            Text(preference.displayName).tag(preference)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+
+                    Text("Stored in UserDefaults (this device only)")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color(.controlBackgroundColor))
+                .cornerRadius(12)
+
+                VStack(alignment: .leading, spacing: 16) {
                     Text("Sample Feature")
-                        .font(.title3)
-                        .fontWeight(.semibold)
+                        .font(.title2)
+                        .fontWeight(.bold)
 
                     Text("Saving via iCloud Key-Value Store")
-                        .font(.caption)
+                        .font(.subheadline)
                         .foregroundColor(.secondary)
 
                     Toggle("Enable Sample Feature", isOn: Binding(
                         get: { viewModel.sampleFeatureEnabled },
                         set: { viewModel.setSampleFeatureEnabled($0) }
                     ))
+                    .font(.body)
 
                     Text("This toggle syncs across all your devices using iCloud Key-Value Store.")
-                        .font(.caption)
+                        .font(.callout)
                         .foregroundColor(.secondary)
                 }
-                .padding(.vertical, 4)
-            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color(.controlBackgroundColor))
+                .cornerRadius(12)
 
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 16) {
                     Text("Private Data")
-                        .font(.title3)
-                        .fontWeight(.semibold)
+                        .font(.title2)
+                        .fontWeight(.bold)
 
                     Text("Saving via Keychain")
-                        .font(.caption)
+                        .font(.subheadline)
                         .foregroundColor(.secondary)
 
                     PrivateDataRow(
@@ -90,33 +97,61 @@ struct SettingsContentShared: View {
                     )
 
                     Text("Stored securely in Keychain and syncs via iCloud Keychain.")
-                        .font(.caption)
+                        .font(.callout)
                         .foregroundColor(.secondary)
                 }
-                .padding(.vertical, 4)
-            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color(.controlBackgroundColor))
+                .cornerRadius(12)
 
-            Section("About") {
-                HStack {
-                    Text("Version")
-                    Spacer()
-                    Text(AppVersion.version).foregroundColor(.secondary)
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("About")
+                        .font(.title2)
+                        .fontWeight(.bold)
+
+                    HStack {
+                        Text("Version")
+                            .font(.body)
+                        Spacer()
+                        Text(AppVersion.version)
+                            .font(.body)
+                            .foregroundColor(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Link("Privacy Policy", destination: URL(string: "https://folding-sky.com/privacy")!)
+                            .font(.body)
+                        Link("Terms of Service", destination: URL(string: "https://folding-sky.com/terms")!)
+                            .font(.body)
+                        Link("Learn more", destination: URL(string: "https://folding-sky.com/")!)
+                            .font(.body)
+                    }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color(.controlBackgroundColor))
+                .cornerRadius(12)
 
-                Link("Privacy Policy", destination: URL(string: "https://folding-sky.com/privacy")!)
-                    .foregroundColor(.blue)
-                Link("Terms of Service", destination: URL(string: "https://folding-sky.com/terms")!)
-                    .foregroundColor(.blue)
-                Link("Learn more", destination: URL(string: "https://folding-sky.com/")!).foregroundColor(.blue)
-            }
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Feedback / Support")
+                        .font(.title2)
+                        .fontWeight(.bold)
 
-            Section("Feedback / Support") {
-                FeedbackSectionView(alignment: .leading)
-                    .padding(.vertical, 4)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Link("Report an Issue", destination: URL(string: "https://folding-sky.com/support")!)
+                            .font(.body)
+                        Link("Email Support", destination: URL(string: "mailto:caldron.mounts-4s@icloud.com")!)
+                            .font(.body)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(Color(.controlBackgroundColor))
+                .cornerRadius(12)
             }
+            .padding(20)
         }
-        .dismissKeyboardOnScroll()
-        .scrollContentBackground(.hidden)
         .preferredColorScheme(viewModel.darkModePreference.colorScheme)
         .onReceive(NotificationCenter.default.publisher(for: .settingsDidChangeExternally)) { _ in
             viewModel.objectWillChange.send()
@@ -138,11 +173,14 @@ struct PrivateDataRow: View {
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading) {
-                Text("Secure Data Example").font(.headline)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Secure Data Example")
+                    .font(.body)
 
                 if hasData, let info = dataInfo {
-                    Text(info).font(.caption).foregroundColor(.secondary)
+                    Text(info)
+                        .font(.callout)
+                        .foregroundColor(.secondary)
                 }
             }
 
@@ -151,7 +189,7 @@ struct PrivateDataRow: View {
             if hasData {
                 Button(action: onDelete) {
                     Image(systemName: "trash")
-                        .font(.system(size: 16))
+                        .font(.system(size: 18))
                         .foregroundColor(.red)
                         .symbolEffect(.wiggle, options: .nonRepeating)
                 }
@@ -160,14 +198,13 @@ struct PrivateDataRow: View {
             } else {
                 Button(action: onAdd) {
                     Image(systemName: "plus.circle.fill")
-                        .font(.system(size: 16))
+                        .font(.system(size: 20))
                         .symbolEffect(.bounce, options: .nonRepeating)
                 }
                 .buttonStyle(.borderless)
                 .accessibilityIdentifier("add_private_data")
             }
         }
-        .padding(.vertical, 4)
     }
 }
 
@@ -180,34 +217,38 @@ struct AddPrivateDataView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Sample Private Data")
-                            .font(.headline)
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Sample Private Data")
+                        .font(.title3)
+                        .fontWeight(.semibold)
 
-                        HStack {
-                            if isSecure {
-                                SecureField("Enter secret text", text: $privateData)
-                                    .textContentType(.password)
-                            } else {
-                                TextField("Enter secret text", text: $privateData)
-                                    .textContentType(.password)
-                            }
-
-                            Button(action: { isSecure.toggle() }) {
-                                Image(systemName: isSecure ? "eye" : "eye.slash")
-                                    .foregroundColor(.secondary)
-                            }
+                    HStack {
+                        if isSecure {
+                            SecureField("Enter secret text", text: $privateData)
+                                .textContentType(.password)
+                                .textFieldStyle(.roundedBorder)
+                        } else {
+                            TextField("Enter secret text", text: $privateData)
+                                .textContentType(.password)
+                                .textFieldStyle(.roundedBorder)
                         }
 
-                        Text("This will be stored securely in the Keychain and sync via iCloud Keychain")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                        Button(action: { isSecure.toggle() }) {
+                            Image(systemName: isSecure ? "eye" : "eye.slash")
+                                .foregroundColor(.secondary)
+                        }
                     }
-                    .padding(.vertical, 4)
+
+                    Text("This will be stored securely in the Keychain and sync via iCloud Keychain")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
                 }
+
+                Spacer()
             }
+            .padding(24)
+            .frame(minWidth: 400, minHeight: 200)
             .navigationTitle("Add Private Data")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
