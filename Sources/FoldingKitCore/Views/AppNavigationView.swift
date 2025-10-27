@@ -278,3 +278,7 @@ extension AppNavigationView {
         }
     }
 }
+
+#Preview("App Navigation") {
+    AppNavigationView(settingsViewModel: SettingsViewModel())
+}

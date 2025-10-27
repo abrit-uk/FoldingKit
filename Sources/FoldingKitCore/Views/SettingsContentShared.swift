@@ -292,3 +292,27 @@ struct AddPrivateDataView: View {
         .frame(minWidth: 500, minHeight: 250)
     }
 }
+
+#Preview("Settings - Default") {
+    SettingsContentShared(viewModel: SettingsViewModel())
+}
+
+#Preview("Settings - Dark Mode") {
+    SettingsContentShared(viewModel: {
+        let vm = SettingsViewModel()
+        vm.darkModePreference = .dark
+        return vm
+    }())
+}
+
+#Preview("Settings - Feature Enabled") {
+    SettingsContentShared(viewModel: {
+        let vm = SettingsViewModel()
+        vm.setSampleFeatureEnabled(true)
+        return vm
+    }())
+}
+
+#Preview("Add Private Data") {
+    AddPrivateDataView(viewModel: SettingsViewModel())
+}

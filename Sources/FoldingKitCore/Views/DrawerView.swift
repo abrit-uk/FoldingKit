@@ -77,3 +77,53 @@ public enum DrawerDestination: String, CaseIterable {
         }
     }
 }
+
+#Preview("Drawer - Closed") {
+    DrawerView(isOpen: .constant(false)) {
+        ZStack {
+            Color.blue.opacity(0.2)
+            Text("Main Content")
+                .font(.largeTitle)
+        }
+    } drawer: {
+        VStack(alignment: .leading, spacing: 20) {
+            Text("Drawer Menu")
+                .font(.title2)
+                .padding()
+            ForEach(DrawerDestination.allCases, id: \.self) { dest in
+                HStack {
+                    Image(systemName: dest.iconName)
+                    Text(dest.title)
+                    Spacer()
+                }
+                .padding()
+            }
+            Spacer()
+        }
+    }
+}
+
+#Preview("Drawer - Open") {
+    DrawerView(isOpen: .constant(true)) {
+        ZStack {
+            Color.blue.opacity(0.2)
+            Text("Main Content")
+                .font(.largeTitle)
+        }
+    } drawer: {
+        VStack(alignment: .leading, spacing: 20) {
+            Text("Drawer Menu")
+                .font(.title2)
+                .padding()
+            ForEach(DrawerDestination.allCases, id: \.self) { dest in
+                HStack {
+                    Image(systemName: dest.iconName)
+                    Text(dest.title)
+                    Spacer()
+                }
+                .padding()
+            }
+            Spacer()
+        }
+    }
+}

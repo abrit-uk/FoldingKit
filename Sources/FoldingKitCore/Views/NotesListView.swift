@@ -147,3 +147,37 @@ struct NoteRowView: View {
         .padding(.vertical, 4)
     }
 }
+
+#Preview("Notes List - Empty") {
+    NotesListView()
+        .modelContainer(for: SampleNote.self, inMemory: true)
+}
+
+#Preview("Notes List - With Notes") {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: SampleNote.self, configurations: config)
+    let context = container.mainContext
+
+    let note1 = SampleNote(
+        title: "Meeting Notes",
+        content: "Discussed project timeline and deliverables",
+        tags: ["work", "important"]
+    )
+    let note2 = SampleNote(
+        title: "Grocery List",
+        content: "Milk, eggs, bread, coffee",
+        tags: ["shopping"]
+    )
+    let note3 = SampleNote(
+        title: "Ideas",
+        content: "New app features to consider implementing next quarter",
+        tags: ["brainstorm", "future"]
+    )
+
+    context.insert(note1)
+    context.insert(note2)
+    context.insert(note3)
+
+    return NotesListView()
+        .modelContainer(container)
+}

@@ -123,3 +123,17 @@ struct FeatureRow: View {
         }
     }
 }
+
+#Preview("Main View") {
+    MainView(
+        isDrawerOpen: .constant(false),
+        settingsViewModel: SettingsViewModel()
+    )
+}
+
+#Preview("Main View - Drawer Open") {
+    MainView(
+        isDrawerOpen: .constant(true),
+        settingsViewModel: SettingsViewModel()
+    )
+}

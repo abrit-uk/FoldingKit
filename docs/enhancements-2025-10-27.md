@@ -15,14 +15,15 @@ includes rationale, implementation plan, and success criteria.
 
 ### Status Summary
 
-**Progress:** 3 of 6 features complete (50%)
+**Progress:** 4 of 6 features complete (67%)
 
 - ✅ **#1 Tame Actor Warnings** - COMPLETE
   - Zero warnings in Swift 6 strict concurrency mode
   - All 33 tests passing with proper @MainActor isolation
-- ⏸️ **#2 Strengthen Previews & Snapshots** - PENDING
-  - SwiftUI Previews for major views
-  - Optional: Snapshot testing
+- ✅ **#2 Strengthen Previews & Snapshots** - COMPLETE (Phase 1)
+  - SwiftUI Previews for all major views (10+ previews)
+  - Multiple states demonstrated per view
+  - SwiftData previews with in-memory containers
 - ⏸️ **#3 Accessibility & Localization** - PENDING
   - Accessibility labels and VoiceOver testing
   - Localization infrastructure
@@ -106,7 +107,7 @@ concurrency best practices. Tests compile and run with zero warnings.
 
 ---
 
-## 2. Strengthen Previews & Snapshots ⏸️ PENDING
+## 2. Strengthen Previews & Snapshots ✅ COMPLETE (Phase 1)
 
 ### What This Means
 
@@ -184,9 +185,48 @@ concurrency best practices. Tests compile and run with zero warnings.
 
 ### Success Criteria
 
-- ✅ All major views have functional previews
-- ✅ Previews show multiple states
-- ✅ (Optional) Snapshot tests passing in CI
+- ✅ All major views have functional previews - COMPLETE
+- ✅ Previews show multiple states - COMPLETE
+- ⏸️ (Optional) Snapshot tests passing in CI - SKIPPED (Phase 2)
+
+### Status: COMPLETE (Phase 1) ✅
+
+**Implementation Summary:**
+
+SwiftUI Previews added to all major views with multiple states:
+
+**Main Views:**
+
+- `MainView.swift` - 2 previews (default, drawer open)
+- `SettingsContentShared.swift` - 4 previews (default, dark mode, feature
+  enabled, add private data modal)
+- `DrawerView.swift` - 2 previews (closed, open)
+- `AppNavigationView.swift` - 1 preview (full navigation)
+- `AdaptiveLogoView.swift` - 2 previews (light mode, dark mode)
+
+**SwiftData Views:**
+
+- `NotesListView.swift` - 2 previews (empty state, populated with sample notes)
+- `NoteEditorView.swift` - 2 previews (new note, edit existing)
+- In-memory ModelContainer setup for development-time preview data
+
+**Developer Benefits:**
+
+- Instant visual feedback in Xcode without running the app
+- Multiple states per view for comprehensive design validation
+- SwiftData previews use in-memory storage (no persistence overhead)
+- Cross-platform preview support (iOS and macOS)
+
+**Build Status:**
+
+- ✅ All previews compile successfully
+- ✅ All 33 tests still passing
+- ✅ Zero build errors or warnings from preview code
+- ⚠️ Linter warnings on force-try in previews (acceptable for development code)
+
+**Phase 2 Decision:** Snapshot testing with swift-snapshot-testing deferred as
+optional enhancement. Current preview coverage provides excellent developer
+experience without additional complexity or CI dependencies.
 
 ---
 
@@ -726,7 +766,7 @@ Create `docs/APP_SERVICES.md`:
 ### Priority 2 (Developer Experience)
 
 3. ✅ **CI & Automation** - Professional quality signal - COMPLETE
-4. **Previews & Snapshots** - Faster iteration
+4. ✅ **Previews & Snapshots** - Faster iteration - COMPLETE (Phase 1)
 
 ### Priority 3 (Production Ready)
 
@@ -744,13 +784,13 @@ Create `docs/APP_SERVICES.md`:
 | Actor Warnings Fix    | 30 minutes     | ✅ Done |
 | SwiftData Integration | 2 hours        | ✅ Done |
 | CI/CD Setup           | 1 hour         | ✅ Done |
-| SwiftUI Previews      | 1 hour         | Pending |
+| SwiftUI Previews      | 1 hour         | ✅ Done |
 | Accessibility Audit   | 1 hour         | Pending |
 | Localization Setup    | 1 hour         | Pending |
 | App Services Stubs    | 1 hour         | Pending |
 | Documentation Updates | 1 hour         | ✅ Done |
 
-**Completed:** 4.5 hours | **Remaining:** 4 hours
+**Completed:** 5.5 hours | **Remaining:** 3 hours
 
 ---
 
@@ -798,10 +838,10 @@ Create `docs/APP_SERVICES.md`:
 - [x] CI badges displaying
 - [x] CI workflow working (build + test + lint)
 - [x] Documentation updated (enhancement doc + README)
+- [x] SwiftUI Previews for all major views (13+ previews)
 
 ### Remaining
 
-- [ ] SwiftUI Previews for major views
 - [ ] Manual QA on iOS simulator
 - [ ] Manual QA on macOS
 - [ ] Accessibility audit (VoiceOver + Dynamic Type)
@@ -879,11 +919,12 @@ FoldingKit now includes:
 - ✅ GitHub Actions CI/CD (build + test + lint)
 - ✅ Professional status badges and documentation
 - ✅ Four storage patterns (UserDefaults, iCloud KV, Keychain, SwiftData)
+- ✅ Comprehensive SwiftUI Previews (13+ previews across all major views)
 
 **What's Next:**
 
-The remaining enhancements (Previews, Accessibility, Localization, App Services)
-are polish items that make FoldingKit even more production-ready. The core
+The remaining enhancements (Accessibility, Localization, App Services) are
+polish items that make FoldingKit even more production-ready. The core
 functionality and professional development workflow are complete.
 
 **Current State:** Production-ready starter kit with modern best practices ✨

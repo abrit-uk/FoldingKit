@@ -19,3 +19,16 @@ public struct AdaptiveLogoView: View {
             .frame(height: height)
     }
 }
+
+#Preview("Logo - Light Mode") {
+    AdaptiveLogoView(height: 80)
+        .preferredColorScheme(.light)
+        .padding()
+}
+
+#Preview("Logo - Dark Mode") {
+    AdaptiveLogoView(height: 80)
+        .preferredColorScheme(.dark)
+        .padding()
+        .background(Color.black)
+}

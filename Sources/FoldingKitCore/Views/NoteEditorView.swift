@@ -146,3 +146,24 @@ public struct NoteEditorView: View {
         }
     }
 }
+
+#Preview("Note Editor - New Note") {
+    NoteEditorView(note: nil)
+        .modelContainer(for: SampleNote.self, inMemory: true)
+}
+
+#Preview("Note Editor - Edit Note") {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: SampleNote.self, configurations: config)
+    let context = container.mainContext
+
+    let note = SampleNote(
+        title: "Sample Note",
+        content: "This is a sample note with some content to show the editor.",
+        tags: ["sample", "demo"]
+    )
+    context.insert(note)
+
+    return NoteEditorView(note: note)
+        .modelContainer(container)
+}
