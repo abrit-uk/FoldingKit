@@ -16,15 +16,16 @@ use as a foundation for your own projects.
 
 - Complete SwiftUI app with iOS and macOS support
 - Swift 6 strict concurrency patterns
-- iCloud sync (documents, settings, keychain)
-- Comprehensive testing infrastructure
-- Professional development tooling
+- Three storage patterns (UserDefaults, iCloud Key-Value Store, Keychain)
+- Comprehensive testing infrastructure (unit + UI tests)
+- Professional development tooling (SwiftLint, SwiftFormat, git hooks)
 - Clean architecture with Swift Package Manager
-- Real-world API integration examples
 - Cross-platform patterns for iOS/iPadOS/macOS
+- Feature planning documentation workflow
 
-**Origin:** Evolved from Cumbersome, a production iOS/macOS app. Proprietary
-features removed, leaving clean, reusable patterns.
+**Origin:** Evolved from Cumbersome, a production iOS/macOS app. All chat
+functionality removed, leaving clean storage pattern demonstrations and
+professional architecture.
 
 ---
 
@@ -116,18 +117,24 @@ Replace in `FeedbackSectionView.swift`:
 
 ## Project Structure
 
-Clean starter kit structure (17 core files):
+Clean starter kit with 27 files total (17 source + 10 tests):
 
 ```
 FoldingKit/
 ├── FoldingKit.xcodeproj/             # Xcode project
+├── Package.swift                     # SPM manifest
+├── FoldingKit.xctestplan             # Test configuration
+├── Makefile                          # Development commands
+│
 ├── FoldingKit/                       # App target
 │   ├── FoldingKitApp.swift           # App entry point
-│   ├── Assets.xcassets/              # Icons, images, colors
-│   └── *.entitlements                # Capabilities (iCloud, Keychain)
+│   ├── Info.plist                    # App configuration
+│   ├── FoldingKit.entitlements       # Production capabilities
+│   ├── FoldingKit-Dev.entitlements   # Development capabilities
+│   └── Assets.xcassets/              # Icons, images, colors
 │
 ├── Sources/FoldingKitCore/           # Core package (17 files)
-│   ├── FoldingKitCore.swift          # Main entry point
+│   ├── FoldingKitCore.swift          # Package entry point
 │   ├── Models/
 │   │   └── AIProvider.swift          # Storage key enum (Keychain demo)
 │   ├── Services/
@@ -152,7 +159,7 @@ FoldingKit/
 │
 ├── Tests/FoldingKitCoreTests/        # Unit tests (6 files)
 │   ├── FoldingKitCoreTests.swift     # Basic tests
-│   ├── TestHelpers.swift             # Test utilities
+│   ├── TestHelpers.swift             # Test utilities + mocks
 │   ├── ViewModels/
 │   │   └── SettingsViewModelTests.swift
 │   └── Services/
@@ -161,39 +168,57 @@ FoldingKit/
 │       └── SettingsStorageManagerTests.swift
 │
 ├── UITests/                          # iOS UI tests (2 files)
-│   ├── iOSUITestCase.swift
-│   └── BasicAppUITests.swift
+│   ├── iOSUITestCase.swift           # Base test case
+│   └── BasicAppUITests.swift         # Navigation tests
 │
 ├── MacOSUITests/                     # macOS UI tests (2 files)
-│   ├── MacOSUITestCase.swift
-│   └── MacOSBasicAppUITests.swift
+│   ├── MacOSUITestCase.swift         # Base test case
+│   └── MacOSBasicAppUITests.swift    # Navigation tests
 │
-├── Package.swift                     # SPM manifest
-├── FoldingKit.xctestplan             # Test configuration
-├── Makefile                          # Development commands
-└── [config files]                    # .swiftlint.yml, .swiftformat, etc.
+├── docs/                             # Feature planning & transformation docs
+│   ├── FOLDINGKIT_TRANSFORMATION_2025-10-26.md  # Transformation history
+│   └── SECURITY_REPORT_2025-10-26.md            # Security audit
+│
+├── .cursor/rules/                    # AI development rules
+│   ├── avoid-overconfidence.mdc      # Tool/model knowledge warnings
+│   ├── best-practices.mdc            # Swift 6, SwiftUI, DRY principles
+│   └── test-principles.mdc           # Testing guidelines
+│
+├── .githooks/                        # Git automation
+│   ├── pre-commit                    # Auto-format and lint
+│   └── commit-msg                    # Conventional commit validation
+│
+├── .chglog/                          # Changelog generation config
+├── scripts/                          # Build automation scripts
+├── icon-source.icon/                 # Icon source files
+│
+└── [config files]                    # .gitignore, .swiftlint.yml, .swiftformat, etc.
 ```
 
 ---
 
 ## Development Workflow
 
-### Feature Planning
+### Working with AI Assistants
 
-For major features or complex work, create a planning doc in `docs/`:
+FoldingKit includes AI development rules in `.cursor/rules/` to help AI
+assistants work effectively with the codebase. For major features, AI assistants
+will automatically create planning docs in `docs/`.
 
-```
-docs/FEATURE_NAME_YYYY-MM-DD.md
-```
+**Example prompt for complex features:**
 
-This doc should:
+> Add user authentication with Face ID support. Document the plan in `docs/` and
+> keep it updated as you implement.
 
-- Outline the approach and phases
-- Be kept updated as work progresses (not just at end)
-- Serve as both guide and historical record
-- Track decisions and progress
+The AI will create `docs/USER_AUTH_2025-10-27.md` (or similar) tracking:
 
-Quick features and bug fixes don't need separate docs.
+- Implementation phases
+- Progress checkpoints
+- Architecture decisions
+- Testing strategy
+
+**See:** `docs/FOLDINGKIT_TRANSFORMATION_2025-10-26.md` for a complete example
+of a transformation doc created during FoldingKit's development.
 
 ### Development Commands
 

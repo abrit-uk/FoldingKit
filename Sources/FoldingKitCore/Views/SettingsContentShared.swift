@@ -21,43 +21,79 @@ struct SettingsContentShared: View {
                     .font(.caption).foregroundColor(.secondary)
             }
 
-            Section("Appearance (saving locally)") {
-                HStack {
-                    Text("Dark Mode")
-                    Spacer()
-                    Picker("Dark Mode", selection: $viewModel.darkModePreference) {
-                        ForEach(DarkModePreference.allCases, id: \.self) { preference in
-                            Text(preference.displayName).tag(preference)
+            Section {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Appearance")
+                        .font(.title3)
+                        .fontWeight(.semibold)
+
+                    Text("Saving locally")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+
+                    HStack {
+                        Text("Dark Mode")
+                        Spacer()
+                        Picker("Dark Mode", selection: $viewModel.darkModePreference) {
+                            ForEach(DarkModePreference.allCases, id: \.self) { preference in
+                                Text(preference.displayName).tag(preference)
+                            }
                         }
+                        .pickerStyle(.segmented)
+                        .frame(width: 200)
                     }
-                    .pickerStyle(.segmented)
-                    .frame(width: 200)
+
+                    Text("Stored in UserDefaults (this device only)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
                 }
-
-                Text("Stored in UserDefaults (this device only)")
-                    .font(.caption).foregroundColor(.secondary)
+                .padding(.vertical, 4)
             }
 
-            Section("Sample Feature (saving via iCloud Key-Value Store)") {
-                Toggle("Enable Sample Feature", isOn: Binding(
-                    get: { viewModel.sampleFeatureEnabled },
-                    set: { viewModel.setSampleFeatureEnabled($0) }
-                ))
+            Section {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Sample Feature")
+                        .font(.title3)
+                        .fontWeight(.semibold)
 
-                Text("This toggle syncs across all your devices using iCloud Key-Value Store.")
-                    .font(.caption).foregroundColor(.secondary)
+                    Text("Saving via iCloud Key-Value Store")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+
+                    Toggle("Enable Sample Feature", isOn: Binding(
+                        get: { viewModel.sampleFeatureEnabled },
+                        set: { viewModel.setSampleFeatureEnabled($0) }
+                    ))
+
+                    Text("This toggle syncs across all your devices using iCloud Key-Value Store.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+                .padding(.vertical, 4)
             }
 
-            Section("Private Data (saving via Keychain)") {
-                PrivateDataRow(
-                    hasData: viewModel.hasPrivateData,
-                    dataInfo: viewModel.privateDataInfo,
-                    onAdd: { showingAddPrivateData = true },
-                    onDelete: { viewModel.deletePrivateData() }
-                )
+            Section {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Private Data")
+                        .font(.title3)
+                        .fontWeight(.semibold)
 
-                Text("Stored securely in Keychain and syncs via iCloud Keychain.")
-                    .font(.caption).foregroundColor(.secondary)
+                    Text("Saving via Keychain")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+
+                    PrivateDataRow(
+                        hasData: viewModel.hasPrivateData,
+                        dataInfo: viewModel.privateDataInfo,
+                        onAdd: { showingAddPrivateData = true },
+                        onDelete: { viewModel.deletePrivateData() }
+                    )
+
+                    Text("Stored securely in Keychain and syncs via iCloud Keychain.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+                .padding(.vertical, 4)
             }
 
             Section("About") {
@@ -143,26 +179,35 @@ struct AddPrivateDataView: View {
     @State private var isSecure = true
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
-                Section("Sample Private Data") {
-                    HStack {
-                        if isSecure {
-                            SecureField("Enter secret text", text: $privateData).textContentType(.password)
-                        } else {
-                            TextField("Enter secret text", text: $privateData).textContentType(.password)
+                Section {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Sample Private Data")
+                            .font(.headline)
+
+                        HStack {
+                            if isSecure {
+                                SecureField("Enter secret text", text: $privateData)
+                                    .textContentType(.password)
+                            } else {
+                                TextField("Enter secret text", text: $privateData)
+                                    .textContentType(.password)
+                            }
+
+                            Button(action: { isSecure.toggle() }) {
+                                Image(systemName: isSecure ? "eye" : "eye.slash")
+                                    .foregroundColor(.secondary)
+                            }
                         }
 
-                        Button(action: { isSecure.toggle() }) {
-                            Image(systemName: isSecure ? "eye" : "eye.slash").foregroundColor(.secondary)
-                        }
+                        Text("This will be stored securely in the Keychain and sync via iCloud Keychain")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
                     }
-
-                    Text("This will be stored securely in the Keychain and sync via iCloud Keychain")
-                        .font(.caption).foregroundColor(.secondary)
+                    .padding(.vertical, 4)
                 }
             }
-            .dismissKeyboardOnScroll()
             .navigationTitle("Add Private Data")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)

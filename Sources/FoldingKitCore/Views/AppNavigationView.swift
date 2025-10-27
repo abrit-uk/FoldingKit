@@ -100,14 +100,29 @@ public struct AppNavigationView: View {
     #if os(macOS)
         private var macOSView: some View {
             NavigationSplitView {
-                List(selection: $selectedDestination) {
-                    ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                        NavigationLink(value: destination) {
-                            Label(destination.title, systemImage: destination.iconName)
+                VStack(spacing: 0) {
+                    VStack(spacing: 12) {
+                        AdaptiveLogoView(height: 60)
+                            .padding(.top, 20)
+
+                        Text("FoldingKit")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+
+                    Spacer()
+
+                    List(selection: $selectedDestination) {
+                        ForEach(DrawerDestination.allCases, id: \.self) { destination in
+                            NavigationLink(value: destination) {
+                                Label(destination.title, systemImage: destination.iconName)
+                            }
                         }
                     }
+                    .listStyle(.sidebar)
                 }
-                .navigationTitle("FoldingKit")
             } detail: {
                 detailView
                     .frame(minWidth: 600, minHeight: 400)
@@ -171,7 +186,10 @@ public struct AppNavigationView: View {
                     }
                 }
             case .settings:
-                SettingsContentShared(viewModel: settingsViewModel)
+                NavigationStack {
+                    SettingsContentShared(viewModel: settingsViewModel)
+                        .navigationTitle("Settings")
+                }
             }
         }
     #endif
