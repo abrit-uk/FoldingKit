@@ -6,16 +6,16 @@ final class SettingsManagerTests: XCTestCase {
     var settingsManager: SettingsManager!
     var settingsStorage: SettingsStorageManager!
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         settingsStorage = SettingsStorageManager.shared
         settingsManager = SettingsManager.shared
         TestHelpers.cleanupSettings()
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         TestHelpers.cleanupSettings()
-        super.tearDown()
+        try await super.tearDown()
     }
 
     func testInitialDefaultValues() {

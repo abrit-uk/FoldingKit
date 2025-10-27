@@ -1,7 +1,7 @@
 # Enhancement Plan
 
 **Date:** 2025-10-27  
-**Status:** Planning  
+**Status:** In Progress  
 **Goal:** Transform FoldingKit into a production-grade iOS/macOS starter kit
 with best practices, modern patterns, and comprehensive tooling.
 
@@ -70,9 +70,13 @@ public class SettingsManager {
 
 ### Success Criteria
 
-- ✅ Zero warnings in `swift test`
-- ✅ All 25 tests still pass
-- ✅ Proper `@MainActor` isolation maintained
+- ✅ Zero warnings in `swift test` - COMPLETE
+- ✅ All 25 tests still pass - COMPLETE
+- ✅ Proper `@MainActor` isolation maintained - COMPLETE
+
+### Status: COMPLETE
+
+All test files now use async `setUp()` and `tearDown()` following Swift 6 concurrency best practices. Tests compile and run with zero warnings.
 
 ---
 
@@ -605,7 +609,7 @@ Create `docs/APP_SERVICES.md`:
 
 ### Priority 1 (Core Quality)
 
-1. **Tame Actor Warnings** - Clean test output
+1. ✅ **Tame Actor Warnings** - Clean test output - COMPLETE
 2. **SwiftData Integration** - Key differentiator
 
 ### Priority 2 (Developer Experience)
@@ -671,8 +675,8 @@ Create `docs/APP_SERVICES.md`:
 
 ## Post-Enhancement Checklist
 
-- [ ] All warnings eliminated
-- [ ] Tests at 100% passing
+- [x] All warnings eliminated
+- [x] Tests at 100% passing
 - [ ] README updated with new features
 - [ ] Marketing screen reflects capabilities
 - [ ] Documentation complete

@@ -6,15 +6,15 @@ final class SettingsStorageManagerTests: XCTestCase {
     var storage: SettingsStorageManager!
     let testKey = "test_key"
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         storage = SettingsStorageManager.shared
         UserDefaults.standard.removeObject(forKey: testKey)
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         UserDefaults.standard.removeObject(forKey: testKey)
-        super.tearDown()
+        try await super.tearDown()
     }
 
     func testSetAndGetString() {

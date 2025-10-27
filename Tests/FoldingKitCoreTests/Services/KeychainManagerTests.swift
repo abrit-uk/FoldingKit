@@ -7,15 +7,15 @@ final class KeychainManagerTests: XCTestCase {
     private let testProvider = AIProvider.genericData("test_key")
     private let testData = "test-secret-12345"
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         mockKeychain = MockKeychainManager()
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         mockKeychain.clear()
         mockKeychain = nil
-        super.tearDown()
+        try await super.tearDown()
     }
 
     func testStoreAndRetrieveData() throws {

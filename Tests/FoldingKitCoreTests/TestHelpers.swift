@@ -1,7 +1,7 @@
 @testable import FoldingKitCore
 import XCTest
 
-final class MockKeychainManager: @preconcurrency KeychainManagerProtocol, @unchecked Sendable {
+final class MockKeychainManager: KeychainManagerProtocol, @unchecked Sendable {
     private var storage: [String: String] = [:]
 
     func store(apiKey: String, for provider: AIProvider) throws(KeychainError) {
