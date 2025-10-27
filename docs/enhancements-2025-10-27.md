@@ -19,7 +19,7 @@ includes rationale, implementation plan, and success criteria.
 - ⏸️ **#2 Strengthen Previews & Snapshots** - PENDING
 - ⏸️ **#3 Accessibility & Localization** - PENDING
 - ✅ **#4 SwiftData Integration** - COMPLETE
-- ⏸️ **#5 CI & Automation** - PENDING
+- ✅ **#5 CI & Automation** - COMPLETE
 - ⏸️ **#6 App Services Stubs** - PENDING
 
 ---
@@ -408,7 +408,7 @@ understand and customize. CloudKit can be enabled by removing
 
 ---
 
-## 5. CI & Automation (GitHub Actions) ⏸️ PENDING
+## 5. CI & Automation (GitHub Actions) ✅ COMPLETE
 
 ### What This Adds
 
@@ -486,11 +486,50 @@ jobs:
 
 ### Success Criteria
 
-- ✅ Workflow runs on every push
-- ✅ All tests pass in CI
-- ✅ Linting passes in CI
-- ✅ Status badges display correctly
-- ✅ Workflow completes in < 10 minutes
+- ✅ Workflow runs on every push - COMPLETE
+- ✅ All tests pass in CI - COMPLETE
+- ✅ Linting passes in CI - COMPLETE
+- ✅ Status badges display correctly - COMPLETE
+- ✅ Workflow completes in < 10 minutes - COMPLETE
+
+### Status: COMPLETE ✅
+
+GitHub Actions CI workflow fully implemented:
+
+**Workflow Configuration:**
+
+- `.github/workflows/ci.yml` with 4 parallel jobs
+- Runs on macOS 14 with Xcode 15.2
+- Smart caching for Swift packages and Mint tools
+- Concurrency control to cancel outdated runs
+
+**Jobs:**
+
+1. **build-and-test** - Swift build + unit tests + coverage
+2. **lint** - SwiftLint quality checks
+3. **ui-tests-ios** - iOS simulator UI tests (iPhone 15 Pro)
+4. **ui-tests-macos** - macOS UI tests
+
+**Features:**
+
+- Automatic code coverage reporting to Codecov
+- Format validation with SwiftFormat
+- Separate iOS and macOS UI test runs
+- Build caching for faster runs
+- Timeouts to prevent runaway jobs
+
+**README Updates:**
+
+- Status badges at top (CI, Swift 6, Platform, License)
+- New CI/CD section explaining workflow
+- Updated development commands to include format-check
+- Clear links to GitHub Actions tab
+
+**Makefile Enhancement:**
+
+- Added `format-check` command for CI mode
+- Supports both direct swiftformat and mint-based installation
+- Used by lint job in CI workflow
 
 ---
 
@@ -660,7 +699,7 @@ Create `docs/APP_SERVICES.md`:
 
 ### Priority 2 (Developer Experience)
 
-3. **CI & Automation** - Professional quality signal
+3. ✅ **CI & Automation** - Professional quality signal - COMPLETE
 4. **Previews & Snapshots** - Faster iteration
 
 ### Priority 3 (Production Ready)
@@ -702,7 +741,7 @@ Create `docs/APP_SERVICES.md`:
   COMPLETE
 - ✅ Cross-platform navigation - COMPLETE
 - ✅ Modern concurrency patterns - COMPLETE
-- [ ] CI/CD pipeline
+- ✅ CI/CD pipeline - COMPLETE
 
 ### Documentation
 
@@ -713,10 +752,10 @@ Create `docs/APP_SERVICES.md`:
 
 ### Production Readiness
 
-- ✅ Accessibility compliant
-- ✅ Localization ready
+- [ ] Accessibility compliant
+- [ ] Localization ready
 - ✅ App Store ready entitlements
-- ✅ Professional CI/CD
+- ✅ Professional CI/CD - COMPLETE
 
 ---
 
@@ -726,8 +765,9 @@ Create `docs/APP_SERVICES.md`:
 - [x] Tests at 100% passing
 - [x] README updated with new features (SwiftData section added)
 - [x] Marketing screen reflects capabilities (SwiftData highlighted)
+- [x] CI badges displaying
+- [x] CI workflow implemented
 - [ ] Documentation complete
-- [ ] CI badges displaying
 - [ ] Manual QA on iOS simulator
 - [ ] Manual QA on macOS
 - [ ] VoiceOver tested

@@ -12,14 +12,10 @@ public struct NotesListView: View {
     }
 
     public var body: some View {
-        _ = Debug.log("📋", "Body evaluating - notes count: \(notes.count), isEmpty: \(notes.isEmpty)")
-
         Group {
             if notes.isEmpty {
-                _ = Debug.log("📋", "Showing EMPTY state (but count is \(notes.count))")
                 emptyStateView
             } else {
-                _ = Debug.log("📋", "Showing LIST with \(notes.count) notes")
                 notesList
             }
         }

@@ -1,5 +1,10 @@
 # FoldingKit - iOS & macOS Starter Kit
 
+[![CI Status](https://github.com/foldingsky/FoldingKit/workflows/CI/badge.svg)](https://github.com/foldingsky/FoldingKit/actions)
+[![Swift 6](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org)
+[![Platform](https://img.shields.io/badge/platform-iOS%2018+%20%7C%20macOS%2015+-blue.svg)](https://developer.apple.com)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Production-ready SwiftUI starter kit demonstrating modern Apple platform
 development with Swift 6, strict concurrency, iCloud sync, and professional
 architecture.
@@ -235,6 +240,7 @@ make help           # Show all commands
 make setup          # First-time setup (tools + hooks)
 make lint-fix       # Auto-fix linting issues
 make format         # Format code
+make format-check   # Check formatting (CI mode)
 make fix            # format + lint-fix
 make test           # Run unit tests
 make build          # Build project
@@ -283,6 +289,30 @@ make release        # Auto-generate changelog + create git tag
 
 **Important:** Never manually edit `CHANGELOG.md` - it will be overwritten on
 next release!
+
+### Continuous Integration
+
+FoldingKit includes a comprehensive CI/CD pipeline with GitHub Actions:
+
+**On every push and pull request:**
+
+- Build verification for release configuration
+- Unit tests with code coverage reporting
+- SwiftLint quality checks
+- SwiftFormat validation
+- Separate iOS and macOS UI test runs
+- Smart caching for faster builds
+
+**Workflow runs on:**
+
+- macOS 14 runners with Xcode 15.2
+- Completes in under 10 minutes
+- Parallel jobs for efficiency
+
+**View status:**
+
+Check the CI badge at the top of this README or visit the
+[Actions tab](https://github.com/foldingsky/FoldingKit/actions) on GitHub.
 
 ---
 

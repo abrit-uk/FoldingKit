@@ -61,6 +61,17 @@ lint-fix: ## Run SwiftLint with auto-fix (like eslint --fix)
 format: ## Run SwiftFormat (auto-format code like Prettier)
 	@./scripts/format.sh
 
+format-check: ## Check formatting without modifying files (for CI)
+	@echo "🔍 Checking code formatting..."
+	@if command -v swiftformat >/dev/null 2>&1; then \
+		swiftformat --lint Sources Tests FoldingKit; \
+	elif command -v mint >/dev/null 2>&1; then \
+		mint run swiftformat --lint Sources Tests FoldingKit; \
+	else \
+		echo "❌ Neither swiftformat nor mint found"; \
+		exit 1; \
+	fi
+
 build: ## Build the app for simulator
 	@echo "🔨 Building FoldingKit..."
 	@xcodebuild -project FoldingKit.xcodeproj -scheme FoldingKit -sdk iphonesimulator
