@@ -305,7 +305,7 @@ FoldingKit includes a comprehensive CI/CD pipeline with GitHub Actions:
 
 **Workflow runs on:**
 
-- macOS 14 runners with Xcode 16.0 (Swift 6.0)
+- macOS 14 runners with latest stable Xcode (16.1+, Swift 6.0)
 - Completes in under 10 minutes
 - Parallel jobs for efficiency
 
