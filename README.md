@@ -116,38 +116,60 @@ Replace in `FeedbackSectionView.swift`:
 
 ## Project Structure
 
-Standard iOS project structure:
+Clean starter kit structure (17 core files):
 
 ```
 FoldingKit/
 ├── FoldingKit.xcodeproj/             # Xcode project
-├── FoldingKit/                       # App target (rename to YourApp/)
+├── FoldingKit/                       # App target
 │   ├── FoldingKitApp.swift           # App entry point
 │   ├── Assets.xcassets/              # Icons, images, colors
-│   ├── Info.plist                    # App configuration
 │   └── *.entitlements                # Capabilities (iCloud, Keychain)
 │
-├── Sources/                          # Swift Package sources
-│   └── FoldingKitCore/               # Core logic (rename to YourAppCore/)
-│       ├── Models/                   # Data models (Sendable)
-│       ├── Services/                 # Business logic
-│       ├── ViewModels/               # @Observable ViewModels
-│       ├── Views/                    # SwiftUI views
-│       └── Utils/                    # Extensions
+├── Sources/FoldingKitCore/           # Core package (17 files)
+│   ├── FoldingKitCore.swift          # Main entry point
+│   ├── Models/
+│   │   └── AIProvider.swift          # Storage key enum (Keychain demo)
+│   ├── Services/
+│   │   ├── KeychainManager.swift     # Secure storage
+│   │   ├── SettingsManager.swift     # Settings coordinator
+│   │   └── SettingsStorageManager.swift  # iCloud Key-Value Store
+│   ├── ViewModels/
+│   │   └── SettingsViewModel.swift   # Settings logic (3 storage patterns)
+│   ├── Views/
+│   │   ├── MainView.swift            # Marketing display
+│   │   ├── AppNavigationView.swift   # iOS/macOS navigation
+│   │   ├── SettingsView.swift        # Settings entry
+│   │   ├── SettingsContentShared.swift  # Settings UI
+│   │   ├── DrawerView.swift          # iOS drawer component
+│   │   ├── AdaptiveLogoView.swift    # Logo display
+│   │   └── FeedbackSectionView.swift # Support links
+│   └── Utils/
+│       ├── AppVersion.swift          # Version info
+│       ├── Color+Extensions.swift    # Color helpers
+│       ├── KeyboardDismissal.swift   # Keyboard handling
+│       └── View+Extensions.swift     # View extensions
 │
-├── Tests/                            # Unit tests
-│   └── FoldingKitCoreTests/          # Core tests
+├── Tests/FoldingKitCoreTests/        # Unit tests (6 files)
+│   ├── FoldingKitCoreTests.swift     # Basic tests
+│   ├── TestHelpers.swift             # Test utilities
+│   ├── ViewModels/
+│   │   └── SettingsViewModelTests.swift
+│   └── Services/
+│       ├── KeychainManagerTests.swift
+│       ├── SettingsManagerTests.swift
+│       └── SettingsStorageManagerTests.swift
 │
-├── UITests/                          # iOS UI tests (generic name)
-├── MacOSUITests/                     # macOS UI tests (generic name)
-├── FoldingKit.xctestplan             # Test configuration
+├── UITests/                          # iOS UI tests (2 files)
+│   ├── iOSUITestCase.swift
+│   └── BasicAppUITests.swift
+│
+├── MacOSUITests/                     # macOS UI tests (2 files)
+│   ├── MacOSUITestCase.swift
+│   └── MacOSBasicAppUITests.swift
+│
 ├── Package.swift                     # SPM manifest
-│
-├── .githooks/                        # Git automation
-├── .chglog/                          # Changelog generation
-├── .cursor/rules/                    # AI development rules
-├── docs/                             # Transformation docs
-├── scripts/                          # Build automation
+├── FoldingKit.xctestplan             # Test configuration
 ├── Makefile                          # Development commands
 └── [config files]                    # .swiftlint.yml, .swiftformat, etc.
 ```
@@ -333,12 +355,89 @@ final class YourUITests: XCTestCase {
 - **Views:** SwiftUI (no business logic)
 - **Services:** Shared functionality (Singletons)
 
-**Storage:**
+**Storage Patterns (Demonstrated in Settings):**
 
-- **Keychain:** Secure credentials
-- **FileManager + NSFileCoordinator:** Documents with iCloud sync
-- **UserDefaults:** Local preferences
-- **iCloud Key-Value Store:** Settings sync
+FoldingKit demonstrates three essential Apple platform storage patterns:
+
+### 1. UserDefaults (Local Preferences)
+
+For device-specific settings that don't need to sync:
+
+```swift
+// Save
+UserDefaults.standard.set(value, forKey: "preference_key")
+
+// Load
+let value = UserDefaults.standard.string(forKey: "preference_key")
+```
+
+**Example:** Dark mode preference (`darkModePreference`)  
+**Use for:** UI preferences, device-specific settings  
+**Pro:** Fast, simple  
+**Con:** No sync across devices
+
+### 2. iCloud Key-Value Store (Synced Settings)
+
+For user preferences that should sync across all devices:
+
+```swift
+// Setup (in SettingsStorageManager)
+let iCloudStore = NSUbiquitousKeyValueStore.default
+
+// Save
+iCloudStore.set(value, forKey: "setting_key")
+iCloudStore.synchronize()
+
+// Load
+let value = iCloudStore.string(forKey: "setting_key")
+
+// Listen for changes
+NotificationCenter.default.addObserver(
+    forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+    object: iCloudStore,
+    queue: nil
+) { notification in
+    // Handle sync from other devices
+}
+```
+
+**Example:** Sample feature toggle (`sampleFeatureEnabled`)  
+**Use for:** User preferences, feature flags, lightweight settings  
+**Limits:** 1MB total, 1024 keys max  
+**Pro:** Automatic sync, low overhead  
+**Con:** Size limits, eventual consistency
+
+### 3. Keychain (Secure Secrets)
+
+For sensitive data like passwords, tokens, API keys:
+
+```swift
+// Save
+let query: [String: Any] = [
+    kSecClass as String: kSecClassGenericPassword,
+    kSecAttrAccount as String: identifier,
+    kSecValueData as String: data,
+    kSecAttrSynchronizable as String: true  // iCloud Keychain sync
+]
+SecItemAdd(query as CFDictionary, nil)
+
+// Load
+let query: [String: Any] = [
+    kSecClass as String: kSecClassGenericPassword,
+    kSecAttrAccount as String: identifier,
+    kSecReturnData as String: true
+]
+var result: AnyObject?
+SecItemCopyMatching(query as CFDictionary, &result)
+```
+
+**Example:** Private data (`privateData`)  
+**Use for:** API keys, passwords, tokens, certificates  
+**Pro:** Encrypted, syncs via iCloud Keychain  
+**Con:** Access requires device authentication on iOS
+
+See `SettingsViewModel` and `SettingsStorageManager` for complete
+implementations.
 
 **Error Handling:**
 
@@ -357,20 +456,28 @@ public func fetchData() async throws(YourError) {
 
 ## What's Included
 
-The starter kit includes a working chat app as an example that you can keep,
-modify, or replace:
+A minimal but complete app demonstrating essential patterns:
 
-- Multi-provider AI integration (OpenAI, Anthropic, Google)
-- Streaming responses
-- Message editing with history
-- Conversation management
-- Auto-generated titles
-- Face/Off Mode (ensemble responses)
-- Settings sync across devices
-- System message support
+**Marketing View:**
 
-Adapt this for note-taking, task management, social apps, or any CRUD app. The
-underlying patterns (iCloud sync, storage, ViewModels) work for anything.
+- Beautiful landing page showcasing FoldingKit features
+- Cross-platform layout (iOS and macOS)
+- Navigation to Settings
+
+**Settings View (3 Storage Patterns):**
+
+- **UserDefaults** - Dark mode preference (local only)
+- **iCloud Key-Value Store** - Sample feature toggle (syncs across devices)
+- **Keychain** - Private data storage (encrypted, syncs via iCloud Keychain)
+
+**Navigation:**
+
+- iOS: Drawer pattern with swipe gestures
+- macOS: Sidebar navigation
+- Adaptive layouts for each platform
+
+**Just 17 core source files + 10 test files**, focused on demonstrating patterns
+you can build upon.
 
 ---
 

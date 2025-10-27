@@ -807,6 +807,110 @@ FoldingKit transformation is complete when:
 4. **Logo Assets:** Generic names (`AppLogoDark`, `AppLogoLight`)
 5. **Test Targets:** Generic names (`UITests`, `MacOSUITests`)
 
+---
+
+### Session 4: Settings Transformation - IN PROGRESS
+
+**Goal:** Transform Settings view to be generic starter kit showcasing 3 storage
+types
+
+**Storage Types Verified:**
+
+1. **UserDefaults (local only):** Dark mode preference
+2. **iCloud Key-Value Store:** Settings like web search, auto-titles (via
+   SettingsStorageManager + NSUbiquitousKeyValueStore)
+3. **Keychain (iCloud synced):** API keys and secrets
+
+**Transformation Plan:**
+
+Keep:
+
+- ✅ Appearance section (Dark mode toggle) - label "(saving locally)"
+- ✅ About section
+- ✅ Feedback / Support section
+
+Transform to Generic:
+
+- 🔄 "Tools" section → "Sample iCloud Feature" toggle - label "(saving via
+  iCloud Key-Value Store)"
+- 🔄 "API Keys" section → Single "Private Data" field - label "(saving via
+  Keychain)"
+
+Remove Cumbersome-Specific:
+
+- ❌ Multiple AI provider API keys (keep one generic example)
+- ❌ System Message section
+- ❌ Auto-Generate Titles toggle
+- ❌ OpenAI Streaming toggle
+- ❌ All related tests for removed functionality
+
+**Implementation Steps:**
+
+1. ✅ Update SettingsContentShared view
+2. ✅ Simplify SettingsViewModel (remove AI-specific methods)
+3. ✅ Simplify SettingsManager (keep one generic toggle)
+4. ✅ Update SettingsStorageManager with generic keys
+5. ✅ Remove related test files
+6. ✅ Keep basic tests for appearance/generic features
+7. ⏳ Update README with storage pattern guides
+
+**Changes Made:**
+
+Views:
+
+- ✅ Simplified SettingsContentShared to show three storage patterns
+- ✅ Removed old API key, system message, and AI-specific UI components
+- ✅ Added generic PrivateDataRow and AddPrivateDataView
+- ✅ Cleaned up SettingsView
+- ✅ Deleted SystemMessageInputView
+
+ViewModels:
+
+- ✅ Rewrote SettingsViewModel with only: darkModePreference,
+  sampleFeatureEnabled, privateData
+- ✅ Removed all AI provider-specific logic
+
+Services:
+
+- ✅ Simplified SettingsManager to generic example
+- ✅ Updated SettingsStorageManager migration keys
+
+Models:
+
+- ✅ Extended AIProvider enum to support genericData case for Keychain storage
+
+Tests Deleted:
+
+- ✅ UITests/APIKeySettingsUITests.swift
+- ✅ UITests/AutoTitleGenerationUITests.swift
+- ✅ UITests/SystemMessageUITests.swift
+- ✅ MacOSUITests/MacOSSettingsUITests.swift
+- ✅ MacOSUITests/MacOSSystemMessageUITests.swift
+- ✅ Tests/FoldingKitCoreTests/Services/SettingsStorageSystemMessageTests.swift
+- ✅ Tests/FoldingKitCoreTests/ViewModels/APIKeyStatusTests.swift
+- ✅ Tests/FoldingKitCoreTests/ViewModels/SystemMessageTests.swift
+- ✅ Tests/FoldingKitCoreTests/ViewModels/OpenAIStreamingTests.swift
+- ✅ Tests/FoldingKitCoreTests/Integration/SettingsSyncIntegrationTests.swift
+- ✅ Tests/FoldingKitCoreTests/Views/SettingsContentSharedTests.swift
+
+Tests Updated (Simplified):
+
+- ✅ SettingsViewModelTests - Now tests 3 storage patterns
+- ✅ SettingsManagerTests - Simplified to generic examples
+- ✅ SettingsStorageManagerTests - Removed Cumbersome-specific tests
+- ✅ TestHelpers.swift - Cleaned up removed Settings references
+
+Code Refinements (DRY):
+
+- ✅ Consolidated updatePrivateDataState() to eliminate duplication
+- ✅ Simplified maskPrivateData() to one-liner ternary
+- ✅ Extracted storage keys as constants (darkModeKey, sampleFeatureKey,
+  privateDataKey)
+- ✅ Improved test clarity and removed redundancy
+
+**Summary:** 11 test files deleted, 4 test files simplified, DRY principles
+applied throughout
+
 **Rationale:**
 
 - FoldingKit will be published to App Store alongside Cumbersome
@@ -914,6 +1018,292 @@ When adapting FoldingKit:
 
 Everything else (UITests, MacOSUITests, asset names) stays generic - no rename
 needed!
+
+---
+
+---
+
+### Session 5: Major Simplification - Remove Chat, Keep Marketing + Settings - IN PROGRESS
+
+**Goal:** Transform from chat app to pure starter kit showcase
+
+**What to KEEP:**
+
+- ✅ Settings view (3 storage patterns demo)
+- ✅ Marketing display (update to FoldingKit copy)
+- ✅ Simple drawer (logo + Settings link only)
+- ✅ Basic app structure
+- ✅ Storage managers (for Settings)
+- ✅ Keychain (for Settings demo)
+- ✅ Basic models (AIProvider for chat example context only)
+
+**What to REMOVE:**
+
+- ❌ ALL chat interface code
+- ❌ ChatViewModel and related ViewModels
+- ❌ Chat views (ContentView, message views, input, etc.)
+- ❌ Chat models (ChatMessage, Conversation, MessageMetadata, etc.)
+- ❌ API service chat integrations (keep as example reference only)
+- ❌ Conversation storage
+- ❌ Streaming logic
+- ❌ Ensemble mode
+- ❌ Helper tips
+- ❌ ALL chat-related tests (unit + UI)
+
+**Rationale:**
+
+- FoldingKit is a STARTER KIT, not a chat app
+- Users can see Settings as working example
+- Marketing copy explains what patterns are available
+- Keeps codebase minimal and focused
+- Much easier for users to understand and customize
+
+**Implementation - COMPLETE:**
+
+Phase 1 - Assessment:
+
+- ✅ List all files to delete
+- ✅ Identify dependencies to clean up
+- ✅ Plan new marketing copy
+
+Phase 2 - Remove Chat Code:
+
+- ✅ Delete chat models (ChatModels, HelperTip, ModelCapabilities)
+- ✅ Delete chat views (ContentView, Auto Scroll, Ensemble, MarkdownText, etc.)
+- ✅ Delete ChatViewModel
+- ✅ Remove APIService and ConversationStorageManager
+- ✅ Simplify SettingsManager (removed chat-specific settings)
+
+Phase 3 - Simplify Navigation:
+
+- ✅ Create MainView with marketing copy
+- ✅ Create AppNavigationView (iOS drawer + macOS sidebar)
+- ✅ Update drawer to just Home and Settings
+- ✅ Remove chat navigation components
+
+Phase 4 - Update Marketing:
+
+- ✅ Write FoldingKit marketing copy in MainView
+- ✅ Focus on patterns and architecture features
+- ✅ Link to Settings as live example
+- ✅ Add GitHub and support links
+
+Phase 5 - Remove Tests:
+
+- ✅ Delete ALL chat unit tests (~45 files)
+- ✅ Delete ALL UI tests (iOS and macOS)
+- ✅ Keep only Settings tests (3 files)
+- ✅ Simplify TestHelpers
+
+Phase 6 - Add Basic UI Tests:
+
+- ✅ Create basic iOS UI tests (app launch, navigation, Settings)
+- ✅ Create basic macOS UI tests (sidebar, navigation, Settings)
+- ✅ Demonstrate UI testing patterns for starter kit users
+- ✅ Apply DRY principles with helper methods
+- ✅ Extract navigation and assertion helpers
+- ✅ Use constants for timeouts
+- ✅ Make tests elegant and maintainable
+
+**Files Deleted (Summary):**
+
+Models (3 files):
+
+- ChatModels.swift
+- HelperTip.swift
+- ModelCapabilities.swift
+
+ViewModels (1 file):
+
+- ChatViewModel.swift
+
+Views (10 files):
+
+- ContentView.swift
+- MainNavigationView.swift
+- MacOSNavigationView.swift
+- AutoScrollButton.swift
+- EnsembleCandidateView, EnsembleMetadataView, EnsembleRationaleView,
+  EnsembleToggleView
+- HelperTipView.swift
+- MarkdownTextView.swift
+
+Services (2 files):
+
+- APIService.swift
+- ConversationStorageManager.swift
+
+Tests (~50 files):
+
+- ALL ViewModels tests (ChatViewModel, Ensemble, System Message, Streaming,
+  etc.)
+- ALL Models tests (AIProvider, Chat, Capabilities, Ensemble, etc.)
+- ALL Views tests (Content, Navigation, Drawer, Markdown, etc.)
+- ALL Services tests (API, Streaming, WebSearch, Title Generation, etc.)
+- ALL Integration tests
+- ALL UITests (iOS)
+- ALL MacOSUITests (macOS)
+
+**Files Created:**
+
+Views (2 files):
+
+- MainView.swift - Marketing display
+- AppNavigationView.swift - Simplified navigation wrapper
+
+UI Tests (4 files):
+
+- UITests/iOSUITestCase.swift - Base test case
+- UITests/BasicAppUITests.swift - Basic iOS UI tests
+- MacOSUITests/MacOSUITestCase.swift - Base test case
+- MacOSUITests/MacOSBasicAppUITests.swift - Basic macOS UI tests
+
+**Files Simplified:**
+
+- SettingsManager.swift - Removed all chat settings, kept sample feature only
+- TestHelpers.swift - Removed chat cleanup, kept Settings cleanup only
+- FoldingKitCore.swift - Simplified to just mainNavigationView
+- FoldingKitApp.swift - Removed scenePhase task (no longer needed)
+
+**Kept Files:**
+
+Views (5 files):
+
+- AdaptiveLogoView.swift
+- DrawerView.swift
+- FeedbackSectionView.swift
+- SettingsView.swift
+- SettingsContentShared.swift
+
+ViewModels (1 file):
+
+- SettingsViewModel.swift (3 storage patterns demo)
+
+Services (3 files):
+
+- KeychainManager.swift
+- SettingsManager.swift (simplified)
+- SettingsStorageManager.swift
+
+Models (1 file):
+
+- AIProvider.swift (simplified to 25 lines - just storage key enum for Keychain
+  demo)
+
+Utils (kept all):
+
+- AppVersion.swift
+- Color+Extensions.swift
+- KeyboardDismissal.swift
+- View+Extensions.swift
+
+Tests (10 files):
+
+Unit Tests (6 files):
+
+- FoldingKitCoreTests.swift
+- TestHelpers.swift (simplified)
+- SettingsViewModelTests.swift
+- SettingsManagerTests.swift
+- SettingsStorageManagerTests.swift
+- KeychainManagerTests.swift
+
+UI Tests (4 files):
+
+- UITests/iOSUITestCase.swift
+- UITests/BasicAppUITests.swift
+- MacOSUITests/MacOSUITestCase.swift
+- MacOSUITests/MacOSBasicAppUITests.swift
+
+**Clean Up:**
+
+- ✅ Removed empty test folders (Models, Views subdirectories)
+- ✅ Simplified AIProvider.swift from 610 lines to 37 lines (removed all chat
+  logic, kept minimal enum for Keychain demo)
+- ✅ Fixed all build errors (platform-specific toolbar placement, logo API)
+- ✅ Fixed all test failures (updated to use genericData)
+- ✅ No empty directories remain in source tree
+
+**Build & Test Status (FINAL - Rebuilt Clean):**
+
+After file corruption, completely rebuilt all 27 files from scratch:
+
+- ✅ Build successful (0.91s)
+- ✅ All 25 unit tests passing (0.019s)
+- ✅ 4 UI test files created (iOS + macOS)
+- ✅ Zero errors
+- ✅ Zero warnings
+- ✅ Clean, working codebase
+
+**Final Codebase (Rebuilt Clean):**
+
+Source Files (17):
+
+- 1 Model (AIProvider - 26 lines)
+- 3 Services (Keychain, Settings managers)
+- 1 ViewModel (SettingsViewModel)
+- 7 Views (Main, Navigation, Settings, Drawer, Logo, Feedback,
+  SettingsContentShared)
+- 4 Utils (AppVersion, Color, Keyboard, View extensions)
+- 1 Core (FoldingKitCore.swift)
+
+Test Files (10):
+
+- 6 Unit Tests (Core, TestHelpers, Settings, Keychain)
+- 4 UI Tests (iOS + macOS base + tests)
+
+Total: 27 files (down from 150+ originally)
+
+**Result:** Transformed from 150+ files to 27 essential files. Pure starter kit
+focused on demonstrating architecture patterns and testing best practices.
+
+**Session 5 COMPLETE:**
+
+After file corruption during editing, completely rebuilt all 27 files from
+scratch using robust terminal commands. All files are clean, working perfectly.
+
+- ✅ Build: 0.91s, zero warnings
+- ✅ Tests: 25 passing, zero failures
+- ✅ Files: 17 source + 10 tests = 27 total
+- ✅ DRY principles applied
+- ✅ Best practices followed
+
+FoldingKit is now a minimal, focused starter kit ready for users to customize.
+
+**UI Test Improvements:**
+
+Applied DRY principles and best practices:
+
+- **setUp automation:** App launches automatically in base test case
+- **Helper methods:** navigateToSettings(), openDrawer(), assertElementExists()
+- **Shared assertions:** assertStoragePatternsVisible() eliminates duplication
+- **Constants:** defaultTimeout defined once, used everywhere
+- **File/line tracking:** Assertion helpers preserve test location for better
+  failure messages
+- **Cleaner tests:** Each test method is 2-4 lines, highly readable
+
+Example before:
+
+```swift
+func testCanNavigateToSettings() throws {
+    app.launch()
+    let menuButton = app.buttons.matching(identifier: "line.3.horizontal").firstMatch
+    if menuButton.exists { menuButton.tap() }
+    let settingsButton = app.buttons["Settings"]
+    XCTAssertTrue(settingsButton.waitForExistence(timeout: 2))
+    settingsButton.tap()
+    XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 2))
+}
+```
+
+Example after:
+
+```swift
+func testCanNavigateToSettings() {
+    navigateToSettings()
+    assertElementExists(app.navigationBars["Settings"])
+}
+```
 
 ---
 

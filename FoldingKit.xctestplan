@@ -1,0 +1,49 @@
+{
+  "configurations" : [
+    {
+      "id" : "Default-Config",
+      "name" : "Configuration 1",
+      "options" : {
+        "testExecutionOrdering" : "random"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:FoldingKit.xcodeproj",
+      "identifier" : "99999999999999999999999999999999",
+      "name" : "FoldingKit"
+    }
+  },
+  "testTargets" : [
+    {
+      "enabled" : true,
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FoldingKit.xcodeproj",
+        "identifier" : "8E5D4A332E77360C00DB29F1",
+        "name" : "UITests"
+      }
+    },
+    {
+      "enabled" : true,
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FoldingKit.xcodeproj",
+        "identifier" : "MacOSUITests",
+        "name" : "MacOSUITests"
+      }
+    },
+    {
+      "enabled" : true,
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:..",
+        "identifier" : "FoldingKitCoreTests",
+        "name" : "FoldingKitCoreTests"
+      }
+    }
+  ],
+  "version" : 1
+}
