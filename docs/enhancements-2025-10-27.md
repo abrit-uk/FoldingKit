@@ -13,9 +13,18 @@ This document outlines enhancements to make FoldingKit a comprehensive, modern
 starter kit that demonstrates iOS/macOS best practices in 2025. Each enhancement
 includes rationale, implementation plan, and success criteria.
 
+### Status Summary
+
+- ✅ **#1 Tame Actor Warnings** - COMPLETE
+- ⏸️ **#2 Strengthen Previews & Snapshots** - PENDING
+- ⏸️ **#3 Accessibility & Localization** - PENDING
+- ✅ **#4 SwiftData Integration** - COMPLETE
+- ⏸️ **#5 CI & Automation** - PENDING
+- ⏸️ **#6 App Services Stubs** - PENDING
+
 ---
 
-## 1. Tame Actor Warnings
+## 1. Tame Actor Warnings ✅ COMPLETE
 
 ### Current State
 
@@ -81,7 +90,7 @@ concurrency best practices. Tests compile and run with zero warnings.
 
 ---
 
-## 2. Strengthen Previews & Snapshots
+## 2. Strengthen Previews & Snapshots ⏸️ PENDING
 
 ### What This Means
 
@@ -165,7 +174,7 @@ concurrency best practices. Tests compile and run with zero warnings.
 
 ---
 
-## 3. Accessibility & Localization
+## 3. Accessibility & Localization ⏸️ PENDING
 
 ### What's Required
 
@@ -235,7 +244,7 @@ concurrency best practices. Tests compile and run with zero warnings.
 
 ---
 
-## 4. Persistence Samples (SwiftData)
+## 4. Persistence Samples (SwiftData) ✅ COMPLETE
 
 ### What This Adds
 
@@ -399,7 +408,7 @@ understand and customize. CloudKit can be enabled by removing
 
 ---
 
-## 5. CI & Automation (GitHub Actions)
+## 5. CI & Automation (GitHub Actions) ⏸️ PENDING
 
 ### What This Adds
 
@@ -485,7 +494,7 @@ jobs:
 
 ---
 
-## 6. App Services Integration Stubs
+## 6. App Services Integration Stubs ⏸️ PENDING
 
 ### What This Adds
 
