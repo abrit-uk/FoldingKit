@@ -19,7 +19,6 @@ public struct NotesListView: View {
                 notesList
             }
         }
-        .navigationTitle("Notes")
         .onAppear {
             Debug.log("📋", "NotesListView appeared - note count: \(notes.count)")
             if !notes.isEmpty {

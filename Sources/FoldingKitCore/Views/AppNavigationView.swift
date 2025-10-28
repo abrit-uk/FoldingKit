@@ -239,7 +239,7 @@ private struct MainContentArea: View {
                             settingsViewModel: settingsViewModel,
                             isDrawerOpen: $isDrawerOpen
                         )
-                        .toolbar { hamburgerButton }
+                        .inlineNavBar(title: "Notes", isDrawerOpen: $isDrawerOpen)
                     }
                 case .settings:
                     NavigationStack {
@@ -248,8 +248,7 @@ private struct MainContentArea: View {
                             settingsViewModel: settingsViewModel,
                             isDrawerOpen: $isDrawerOpen
                         )
-                        .navigationTitle("Settings")
-                        .toolbar { hamburgerButton }
+                        .inlineNavBar(title: "Settings", isDrawerOpen: $isDrawerOpen)
                     }
                 }
             #else
