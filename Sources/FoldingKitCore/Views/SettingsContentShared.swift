@@ -58,8 +58,12 @@ struct SettingsContentShared: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(Color(.controlBackgroundColor))
-                .cornerRadius(12)
+                #if os(macOS)
+                    .background(Color(nsColor: .controlBackgroundColor))
+                #else
+                    .background(Color(.systemGray6))
+                #endif
+                    .cornerRadius(12)
 
                 Divider()
 
@@ -84,8 +88,12 @@ struct SettingsContentShared: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(Color(.controlBackgroundColor))
-                .cornerRadius(12)
+                #if os(macOS)
+                    .background(Color(nsColor: .controlBackgroundColor))
+                #else
+                    .background(Color(.systemGray6))
+                #endif
+                    .cornerRadius(12)
 
                 Divider()
 
@@ -111,8 +119,12 @@ struct SettingsContentShared: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(Color(.controlBackgroundColor))
-                .cornerRadius(12)
+                #if os(macOS)
+                    .background(Color(nsColor: .controlBackgroundColor))
+                #else
+                    .background(Color(.systemGray6))
+                #endif
+                    .cornerRadius(12)
 
                 Divider()
 
@@ -141,8 +153,12 @@ struct SettingsContentShared: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(Color(.controlBackgroundColor))
-                .cornerRadius(12)
+                #if os(macOS)
+                    .background(Color(nsColor: .controlBackgroundColor))
+                #else
+                    .background(Color(.systemGray6))
+                #endif
+                    .cornerRadius(12)
 
                 Divider()
 
@@ -160,8 +176,12 @@ struct SettingsContentShared: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(Color(.controlBackgroundColor))
-                .cornerRadius(12)
+                #if os(macOS)
+                    .background(Color(nsColor: .controlBackgroundColor))
+                #else
+                    .background(Color(.systemGray6))
+                #endif
+                    .cornerRadius(12)
             }
             .padding(20)
         }
