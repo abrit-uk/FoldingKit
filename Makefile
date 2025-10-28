@@ -92,6 +92,9 @@ dev: fix ## Alias for fix - format and auto-fix before committing
 
 setup: install hooks-install ## Complete first-time setup (tools + hooks)
 
+version: ## Update version and build number
+	@./scripts/update-version.sh
+
 changelog: ## Generate CHANGELOG.md from conventional commits
 	@echo "📝 Generating CHANGELOG.md..."
 	@if [ ! -f "$$HOME/.local/bin/git-chglog" ] && ! command -v git-chglog >/dev/null 2>&1; then \

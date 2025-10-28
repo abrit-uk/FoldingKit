@@ -72,7 +72,7 @@ echo ""
 
 # Note: Swift files now use AppVersion.version which reads from Bundle automatically
 # No need to update hardcoded version strings anymore!
-echo -e "${GREEN}📝 Version ${CURRENT_VERSION} will be read from Bundle at runtime via AppVersion.version${NC}"
+echo -e "${GREEN}📝 Version ${CURRENT_VERSION} will be read from Bundle at runtime via AppVersion.swift${NC}"
 echo ""
 
 echo -e "${GREEN}✅ Version update complete!${NC}"

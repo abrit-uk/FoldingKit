@@ -288,6 +288,17 @@ Examples:
 **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`,
 `ci`, `build`, `revert`
 
+### Versioning
+
+This project uses a script to manage version and build numbers. The version is
+sourced directly from the Xcode project's `MARKETING_VERSION`.
+
+**To bump the version:**
+
+1.  Set the new version in Xcode: `Target → General → Version`.
+2.  Run `make version` to automatically increment the build number and sync it
+    across the project.
+
 ### Changelog Generation
 
 CHANGELOG.md is auto-generated from conventional commits:

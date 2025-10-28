@@ -32,8 +32,6 @@ struct SidebarContentView: View {
             #else
                 VStack(spacing: 12) {
                     AdaptiveLogoView(height: 60)
-                    Text("FoldingKit")
-                        .font(.headline)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 32)
