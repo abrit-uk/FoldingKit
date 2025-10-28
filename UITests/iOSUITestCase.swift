@@ -15,8 +15,8 @@ class iOSUITestCase: XCTestCase {
     }
 
     func navigateToSettings() {
-        let menuButton = app.buttons.matching(identifier: "line.3.horizontal").firstMatch
-        if menuButton.exists {
+        let menuButton = app.buttons["hamburger_menu_button"]
+        if menuButton.waitForExistence(timeout: defaultTimeout) {
             menuButton.tap()
         }
 

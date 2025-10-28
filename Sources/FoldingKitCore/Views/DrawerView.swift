@@ -20,26 +20,26 @@ public struct DrawerView: View {
     public var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
-                content()
-                    .frame(width: geometry.size.width, height: geometry.size.height)
-                    .offset(x: isOpen ? drawerWidth : 0)
-                    .disabled(isOpen)
-
-                if isOpen {
-                    Color.black.opacity(0.3)
-                        .ignoresSafeArea()
-                        .offset(x: drawerWidth)
-                        .onTapGesture {
-                            withAnimation {
-                                isOpen = false
-                            }
-                        }
-                }
-
                 drawer()
                     .frame(width: drawerWidth, height: geometry.size.height)
-                    .offset(x: isOpen ? 0 : -drawerWidth)
                     .background(.background)
+
+                ZStack(alignment: .leading) {
+                    content()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+
+                    if isOpen {
+                        Color.black.opacity(0.3)
+                            .ignoresSafeArea()
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                withAnimation {
+                                    isOpen = false
+                                }
+                            }
+                    }
+                }
+                .offset(x: isOpen ? drawerWidth : 0)
             }
             .gesture(
                 DragGesture(minimumDistance: 20)

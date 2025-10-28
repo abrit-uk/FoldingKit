@@ -101,6 +101,7 @@ public struct MainView: View {
                     } label: {
                         Image(systemName: "line.3.horizontal")
                     }
+                    .accessibilityIdentifier("hamburger_menu_button")
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
