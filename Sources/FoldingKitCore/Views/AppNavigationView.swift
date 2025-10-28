@@ -18,6 +18,165 @@ public struct AppNavigationView: View {
     }
 }
 
+struct SidebarContentView: View {
+    @Binding var selectedDestination: DrawerDestination
+    @Binding var animationTokens: [DrawerDestination: UUID]
+    let onSelectDestination: (DrawerDestination) -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            #if os(macOS)
+                AdaptiveLogoView(height: 80)
+                    .padding(.top, 30)
+                    .padding(.bottom, 20)
+            #else
+                VStack(spacing: 12) {
+                    AdaptiveLogoView(height: 60)
+                    Text("FoldingKit")
+                        .font(.headline)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 32)
+                .background(Color.accentColor.opacity(0.1))
+            #endif
+
+            Spacer()
+
+            VStack(spacing: 4) {
+                ForEach(DrawerDestination.allCases, id: \.self) { destination in
+                    #if os(macOS)
+                        NavigationButton(
+                            destination: destination,
+                            isSelected: selectedDestination == destination,
+                            animationToken: animationTokens[destination]
+                        ) {
+                            triggerAnimation(for: destination)
+                            onSelectDestination(destination)
+                        }
+                    #else
+                        Button {
+                            triggerAnimation(for: destination)
+                            onSelectDestination(destination)
+                        } label: {
+                            HStack {
+                                Image(systemName: destination.iconName)
+                                    .frame(width: 24)
+                                    .symbolEffect(.bounce, value: animationTokens[destination])
+                                Text(destination.title)
+                                Spacer()
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(selectedDestination == destination ? Color.accentColor.opacity(0.1) : Color
+                                .clear)
+                        }
+                        .foregroundColor(selectedDestination == destination ? .accentColor : .primary)
+                    #endif
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 20)
+
+            #if os(iOS)
+                VStack(spacing: 8) {
+                    Text("Version \(AppVersion.version)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                        .font(.caption)
+                }
+                .padding(.bottom, 20)
+            #endif
+        }
+    }
+
+    private func triggerAnimation(for destination: DrawerDestination) {
+        animationTokens = [destination: UUID()]
+    }
+}
+
+@MainActor
+struct DetailView: View {
+    @Binding var selectedDestination: DrawerDestination
+    @ObservedObject var settingsViewModel: SettingsViewModel
+    #if os(iOS)
+        @Binding var isDrawerOpen: Bool
+    #endif
+
+    var body: some View {
+        switch selectedDestination {
+        case .home:
+            #if os(macOS)
+                ScrollView {
+                    VStack(spacing: 40) {
+                        VStack(spacing: 16) {
+                            Text("FoldingKit")
+                                .font(.system(size: 48, weight: .bold, design: .rounded))
+                                .padding(.top, 60)
+                            Text("iOS & macOS Starter Kit")
+                                .font(.title)
+                                .foregroundColor(.secondary)
+                        }
+
+                        VStack(alignment: .leading, spacing: 24) {
+                            FeatureRow(
+                                icon: "swift",
+                                title: "Swift 6 Concurrency",
+                                description: "Strict concurrency patterns"
+                            )
+                            FeatureRow(
+                                icon: "iphone.and.arrow.forward",
+                                title: "Cross-Platform",
+                                description: "iOS, iPadOS, macOS"
+                            )
+                            FeatureRow(
+                                icon: "externaldrive.fill.badge.icloud",
+                                title: "Modern Data Persistence",
+                                description: "SwiftData with iCloud sync"
+                            )
+                            FeatureRow(
+                                icon: "icloud.fill",
+                                title: "iCloud Storage Patterns",
+                                description: "Settings, keychain, documents"
+                            )
+                            FeatureRow(
+                                icon: "shippingbox.fill",
+                                title: "Swift Package Manager",
+                                description: "Clean architecture"
+                            )
+                            FeatureRow(icon: "checklist", title: "Testing", description: "Unit and UI tests")
+                            FeatureRow(
+                                icon: "hammer.fill",
+                                title: "Development Tooling",
+                                description: "SwiftLint, SwiftFormat"
+                            )
+                        }
+                        .padding(.horizontal)
+
+                        VStack(spacing: 12) {
+                            Link(
+                                "View on GitHub",
+                                destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
+                            )
+                            .font(.body)
+                            Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                                .font(.body)
+                                .foregroundColor(.secondary)
+                        }
+                        .padding(.bottom, 60)
+                    }
+                }
+            #else
+                MainView(isDrawerOpen: $isDrawerOpen, settingsViewModel: settingsViewModel)
+            #endif
+        case .notes:
+            NotesListView()
+        case .settings:
+            SettingsContentShared(viewModel: settingsViewModel)
+        }
+    }
+}
+
 private struct IOSNavigationView: View {
     @ObservedObject var settingsViewModel: SettingsViewModel
     @State private var isDrawerOpen = false
@@ -66,21 +225,38 @@ private struct MainContentArea: View {
 
     var body: some View {
         Group {
-            switch selectedDestination {
-            case .home:
-                MainView(isDrawerOpen: $isDrawerOpen, settingsViewModel: settingsViewModel)
-            case .notes:
-                NavigationStack {
-                    NotesListView()
+            #if os(iOS)
+                switch selectedDestination {
+                case .home:
+                    DetailView(
+                        selectedDestination: $selectedDestination,
+                        settingsViewModel: settingsViewModel,
+                        isDrawerOpen: $isDrawerOpen
+                    )
+                    .toolbar { hamburgerButton }
+                case .notes:
+                    NavigationStack {
+                        DetailView(
+                            selectedDestination: $selectedDestination,
+                            settingsViewModel: settingsViewModel,
+                            isDrawerOpen: $isDrawerOpen
+                        )
                         .toolbar { hamburgerButton }
-                }
-            case .settings:
-                NavigationStack {
-                    SettingsContentShared(viewModel: settingsViewModel)
+                    }
+                case .settings:
+                    NavigationStack {
+                        DetailView(
+                            selectedDestination: $selectedDestination,
+                            settingsViewModel: settingsViewModel,
+                            isDrawerOpen: $isDrawerOpen
+                        )
                         .navigationTitle("Settings")
                         .toolbar { hamburgerButton }
+                    }
                 }
-            }
+            #else
+                DetailView(selectedDestination: $selectedDestination, settingsViewModel: settingsViewModel)
+            #endif
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemBackground))
@@ -122,50 +298,11 @@ private struct DrawerOverlay: View {
                 }
                 .allowsHitTesting(isDrawerOpen)
 
-            VStack(spacing: 0) {
-                VStack(spacing: 12) {
-                    AdaptiveLogoView(height: 60)
-                    Text("FoldingKit")
-                        .font(.headline)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 32)
-                .background(Color.accentColor.opacity(0.1))
-
-                VStack(spacing: 0) {
-                    ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                        Button {
-                            animationTokens[destination] = UUID()
-                            onSelectDestination(destination)
-                        } label: {
-                            HStack {
-                                Image(systemName: destination.iconName)
-                                    .frame(width: 24)
-                                    .symbolEffect(.bounce, value: animationTokens[destination])
-                                Text(destination.title)
-                                Spacer()
-                            }
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 16)
-                            .background(selectedDestination == destination ? Color.accentColor.opacity(0.1) : Color
-                                .clear)
-                        }
-                        .foregroundColor(selectedDestination == destination ? .accentColor : .primary)
-                    }
-                }
-                .padding(.top, 8)
-
-                Spacer()
-
-                VStack(spacing: 8) {
-                    Text("Version \(AppVersion.version)")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                    Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                        .font(.caption)
-                }
-                .padding(.bottom, 20)
-            }
+            SidebarContentView(
+                selectedDestination: $selectedDestination,
+                animationTokens: $animationTokens,
+                onSelectDestination: onSelectDestination
+            )
             .frame(width: drawerWidth)
             .background(.background)
             .offset(x: isDrawerOpen ? 0 : -drawerWidth)
@@ -194,110 +331,26 @@ private struct MacOSNavigationView: View {
 
     var body: some View {
         NavigationSplitView {
-            sidebar
+            SidebarContentView(
+                selectedDestination: $selectedDestination,
+                animationTokens: $animationTokens,
+                onSelectDestination: { destination in
+                    withAnimation(.smooth) {
+                        selectedDestination = destination
+                    }
+                }
+            )
+            .frame(width: 220)
         } detail: {
-            detailView
-        }
-    }
-
-    private var sidebar: some View {
-        VStack(spacing: 0) {
-            AdaptiveLogoView(height: 80)
-                .padding(.top, 30)
-                .padding(.bottom, 20)
-
-            Spacer()
-
-            VStack(spacing: 4) {
-                ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                    NavigationButton(
-                        destination: destination,
-                        isSelected: selectedDestination == destination,
-                        animationToken: animationTokens[destination]
-                    ) {
-                        triggerAnimation(for: destination)
-                        withAnimation(.smooth) {
-                            selectedDestination = destination
-                        }
-                    }
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.bottom, 20)
-        }
-        .frame(width: 220)
-    }
-
-    @ViewBuilder
-    private var detailView: some View {
-        switch selectedDestination {
-        case .home:
-            ScrollView {
-                VStack(spacing: 40) {
-                    VStack(spacing: 16) {
-                        Text("FoldingKit")
-                            .font(.system(size: 48, weight: .bold, design: .rounded))
-                            .padding(.top, 60)
-                        Text("iOS & macOS Starter Kit")
-                            .font(.title)
-                            .foregroundColor(.secondary)
-                    }
-
-                    VStack(alignment: .leading, spacing: 24) {
-                        FeatureRow(
-                            icon: "swift",
-                            title: "Swift 6 Concurrency",
-                            description: "Strict concurrency patterns"
-                        )
-                        FeatureRow(
-                            icon: "iphone.and.arrow.forward",
-                            title: "Cross-Platform",
-                            description: "iOS, iPadOS, macOS"
-                        )
-                        FeatureRow(
-                            icon: "externaldrive.fill.badge.icloud",
-                            title: "Modern Data Persistence",
-                            description: "SwiftData with iCloud sync"
-                        )
-                        FeatureRow(
-                            icon: "icloud.fill",
-                            title: "iCloud Storage Patterns",
-                            description: "Settings, keychain, documents"
-                        )
-                        FeatureRow(
-                            icon: "shippingbox.fill",
-                            title: "Swift Package Manager",
-                            description: "Clean architecture"
-                        )
-                        FeatureRow(icon: "checklist", title: "Testing", description: "Unit and UI tests")
-                        FeatureRow(
-                            icon: "hammer.fill",
-                            title: "Development Tooling",
-                            description: "SwiftLint, SwiftFormat"
-                        )
-                    }
-                    .padding(.horizontal)
-
-                    VStack(spacing: 12) {
-                        Link(
-                            "View on GitHub",
-                            destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
-                        )
-                        .font(.body)
-                        Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                            .font(.body)
-                            .foregroundColor(.secondary)
-                    }
-                    .padding(.bottom, 60)
-                }
-            }
-        case .notes:
-            NotesListView()
-        case .settings:
-            NavigationStack {
-                SettingsContentShared(viewModel: settingsViewModel)
-                    .navigationTitle("Settings")
-            }
+            #if os(iOS)
+                DetailView(
+                    selectedDestination: $selectedDestination,
+                    settingsViewModel: settingsViewModel,
+                    isDrawerOpen: .constant(false)
+                )
+            #else
+                DetailView(selectedDestination: $selectedDestination, settingsViewModel: settingsViewModel)
+            #endif
         }
     }
 
