@@ -95,7 +95,7 @@ public struct MainView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
-                        withAnimation {
+                        withAnimation(.easeInOut(duration: 0.3)) {
                             isDrawerOpen.toggle()
                         }
                     } label: {

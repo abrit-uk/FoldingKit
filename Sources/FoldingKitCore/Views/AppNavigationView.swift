@@ -1,10 +1,7 @@
 import SwiftUI
 
 public struct AppNavigationView: View {
-    @ObservedObject var settingsViewModel: SettingsViewModel
-    @State private var isDrawerOpen = false
-    @State private var selectedDestination: DrawerDestination = .home
-    @State private var animationTokens: [DrawerDestination: UUID] = [:]
+    @ObservedObject private var settingsViewModel: SettingsViewModel
 
     public init(settingsViewModel: SettingsViewModel) {
         self.settingsViewModel = settingsViewModel
@@ -12,18 +9,62 @@ public struct AppNavigationView: View {
 
     public var body: some View {
         #if os(iOS)
-            DrawerView(isOpen: $isDrawerOpen) {
-                mainContent
-            } drawer: {
-                drawerContent
-            }
-            .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
+            IOSNavigationView(settingsViewModel: settingsViewModel)
+                .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
         #else
-            macOSView
+            MacOSNavigationView(settingsViewModel: settingsViewModel)
+                .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
         #endif
     }
+}
 
-    private var mainContent: some View {
+private struct IOSNavigationView: View {
+    @ObservedObject var settingsViewModel: SettingsViewModel
+    @State private var isDrawerOpen = false
+    @State private var selectedDestination: DrawerDestination = .home
+
+    var body: some View {
+        ZStack {
+            MainContentArea(
+                isDrawerOpen: $isDrawerOpen,
+                selectedDestination: $selectedDestination,
+                settingsViewModel: settingsViewModel
+            )
+
+            DrawerOverlay(
+                selectedDestination: $selectedDestination,
+                onSelectDestination: { destination in handleDestinationChange(destination) },
+                isDrawerOpen: $isDrawerOpen
+            )
+        }
+        .gesture(
+            DragGesture(minimumDistance: 20)
+                .onEnded { value in
+                    if abs(value.translation.height) < 100 {
+                        if value.translation.width > 50, !isDrawerOpen, value.startLocation.x < 50 {
+                            withAnimation(.easeInOut(duration: 0.3)) { isDrawerOpen = true }
+                        }
+                    }
+                }
+        )
+    }
+
+    private func handleDestinationChange(_ destination: DrawerDestination) {
+        selectedDestination = destination
+        withAnimation(.easeInOut(duration: 0.3)) {
+            isDrawerOpen = false
+        }
+    }
+}
+
+@MainActor
+private struct MainContentArea: View {
+    @Binding var isDrawerOpen: Bool
+    @Binding var selectedDestination: DrawerDestination
+    @ObservedObject var settingsViewModel: SettingsViewModel
+    private let drawerWidth: CGFloat = 280
+
+    var body: some View {
         Group {
             switch selectedDestination {
             case .home:
@@ -31,209 +72,246 @@ public struct AppNavigationView: View {
             case .notes:
                 NavigationStack {
                     NotesListView()
-                    #if os(iOS)
-                        .toolbar {
-                            ToolbarItem(placement: .navigationBarLeading) {
-                                Button {
-                                    withAnimation {
-                                        isDrawerOpen.toggle()
-                                    }
-                                } label: {
-                                    Image(systemName: "line.3.horizontal")
-                                }
-                                .accessibilityIdentifier("hamburger_menu_button")
-                            }
-                        }
-                    #endif
+                        .toolbar { hamburgerButton }
                 }
             case .settings:
                 NavigationStack {
                     SettingsContentShared(viewModel: settingsViewModel)
                         .navigationTitle("Settings")
-                    #if os(iOS)
-                        .toolbar {
-                            ToolbarItem(placement: .navigationBarLeading) {
-                                Button {
-                                    withAnimation {
-                                        isDrawerOpen.toggle()
-                                    }
-                                } label: {
-                                    Image(systemName: "line.3.horizontal")
-                                }
-                                .accessibilityIdentifier("hamburger_menu_button")
-                            }
-                        }
-                    #endif
+                        .toolbar { hamburgerButton }
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemBackground))
+        .offset(x: isDrawerOpen ? drawerWidth : 0)
+        .disabled(isDrawerOpen)
     }
 
-    private var drawerContent: some View {
-        VStack(spacing: 0) {
-            VStack(spacing: 12) {
-                AdaptiveLogoView(height: 60)
-                Text("FoldingKit")
-                    .font(.headline)
+    private var hamburgerButton: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarLeading) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    isDrawerOpen.toggle()
+                }
+            } label: {
+                Image(systemName: "line.3.horizontal")
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 32)
-            .background(Color.accentColor.opacity(0.1))
+            .accessibilityIdentifier("hamburger_menu_button")
+        }
+    }
+}
+
+private struct DrawerOverlay: View {
+    @Binding var selectedDestination: DrawerDestination
+    let onSelectDestination: (DrawerDestination) -> Void
+    @Binding var isDrawerOpen: Bool
+    @State private var animationTokens: [DrawerDestination: UUID] = [:]
+
+    private let drawerWidth: CGFloat = 280
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Color.black
+                .opacity(isDrawerOpen ? 0.3 : 0)
+                .ignoresSafeArea()
+                .onTapGesture {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        isDrawerOpen = false
+                    }
+                }
+                .allowsHitTesting(isDrawerOpen)
 
             VStack(spacing: 0) {
-                ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                    Button {
-                        triggerAnimation(for: destination)
-                        selectedDestination = destination
-                        withAnimation {
-                            isDrawerOpen = false
-                        }
-                    } label: {
-                        HStack {
-                            Image(systemName: destination.iconName)
-                                .frame(width: 24)
-                                .symbolEffect(.bounce, value: animationTokens[destination])
-                            Text(destination.title)
-                            Spacer()
-                        }
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 16)
-                        .background(selectedDestination == destination ? Color.accentColor.opacity(0.1) : Color.clear)
-                    }
-                    .foregroundColor(selectedDestination == destination ? .accentColor : .primary)
+                VStack(spacing: 12) {
+                    AdaptiveLogoView(height: 60)
+                    Text("FoldingKit")
+                        .font(.headline)
                 }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 32)
+                .background(Color.accentColor.opacity(0.1))
+
+                VStack(spacing: 0) {
+                    ForEach(DrawerDestination.allCases, id: \.self) { destination in
+                        Button {
+                            animationTokens[destination] = UUID()
+                            onSelectDestination(destination)
+                        } label: {
+                            HStack {
+                                Image(systemName: destination.iconName)
+                                    .frame(width: 24)
+                                    .symbolEffect(.bounce, value: animationTokens[destination])
+                                Text(destination.title)
+                                Spacer()
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(selectedDestination == destination ? Color.accentColor.opacity(0.1) : Color
+                                .clear)
+                        }
+                        .foregroundColor(selectedDestination == destination ? .accentColor : .primary)
+                    }
+                }
+                .padding(.top, 8)
+
+                Spacer()
+
+                VStack(spacing: 8) {
+                    Text("Version \(AppVersion.version)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                        .font(.caption)
+                }
+                .padding(.bottom, 20)
             }
-            .padding(.top, 8)
+            .frame(width: drawerWidth)
+            .background(.background)
+            .offset(x: isDrawerOpen ? 0 : -drawerWidth)
+            .shadow(color: .black.opacity(0.2), radius: 8, x: 2, y: 0)
+            .gesture(
+                DragGesture(minimumDistance: 20)
+                    .onEnded { value in
+                        if abs(value.translation.height) < 100 {
+                            if value.translation.width < -50, isDrawerOpen {
+                                withAnimation(.easeInOut(duration: 0.3)) {
+                                    isDrawerOpen = false
+                                }
+                            }
+                        }
+                    }
+            )
+        }
+        .animation(.easeInOut(duration: 0.3), value: isDrawerOpen)
+    }
+}
+
+private struct MacOSNavigationView: View {
+    @ObservedObject var settingsViewModel: SettingsViewModel
+    @State private var selectedDestination: DrawerDestination = .home
+    @State private var animationTokens: [DrawerDestination: UUID] = [:]
+
+    var body: some View {
+        NavigationSplitView {
+            sidebar
+        } detail: {
+            detailView
+        }
+    }
+
+    private var sidebar: some View {
+        VStack(spacing: 0) {
+            AdaptiveLogoView(height: 80)
+                .padding(.top, 30)
+                .padding(.bottom, 20)
 
             Spacer()
 
-            VStack(spacing: 8) {
-                Text("Version \(AppVersion.version)")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                    .font(.caption)
+            VStack(spacing: 4) {
+                ForEach(DrawerDestination.allCases, id: \.self) { destination in
+                    NavigationButton(
+                        destination: destination,
+                        isSelected: selectedDestination == destination,
+                        animationToken: animationTokens[destination]
+                    ) {
+                        triggerAnimation(for: destination)
+                        withAnimation(.smooth) {
+                            selectedDestination = destination
+                        }
+                    }
+                }
             }
+            .padding(.horizontal, 12)
             .padding(.bottom, 20)
+        }
+        .frame(width: 220)
+    }
+
+    @ViewBuilder
+    private var detailView: some View {
+        switch selectedDestination {
+        case .home:
+            ScrollView {
+                VStack(spacing: 40) {
+                    VStack(spacing: 16) {
+                        Text("FoldingKit")
+                            .font(.system(size: 48, weight: .bold, design: .rounded))
+                            .padding(.top, 60)
+                        Text("iOS & macOS Starter Kit")
+                            .font(.title)
+                            .foregroundColor(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 24) {
+                        FeatureRow(
+                            icon: "swift",
+                            title: "Swift 6 Concurrency",
+                            description: "Strict concurrency patterns"
+                        )
+                        FeatureRow(
+                            icon: "iphone.and.arrow.forward",
+                            title: "Cross-Platform",
+                            description: "iOS, iPadOS, macOS"
+                        )
+                        FeatureRow(
+                            icon: "externaldrive.fill.badge.icloud",
+                            title: "Modern Data Persistence",
+                            description: "SwiftData with iCloud sync"
+                        )
+                        FeatureRow(
+                            icon: "icloud.fill",
+                            title: "iCloud Storage Patterns",
+                            description: "Settings, keychain, documents"
+                        )
+                        FeatureRow(
+                            icon: "shippingbox.fill",
+                            title: "Swift Package Manager",
+                            description: "Clean architecture"
+                        )
+                        FeatureRow(icon: "checklist", title: "Testing", description: "Unit and UI tests")
+                        FeatureRow(
+                            icon: "hammer.fill",
+                            title: "Development Tooling",
+                            description: "SwiftLint, SwiftFormat"
+                        )
+                    }
+                    .padding(.horizontal)
+
+                    VStack(spacing: 12) {
+                        Link(
+                            "View on GitHub",
+                            destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
+                        )
+                        .font(.body)
+                        Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                            .font(.body)
+                            .foregroundColor(.secondary)
+                    }
+                    .padding(.bottom, 60)
+                }
+            }
+        case .notes:
+            NotesListView()
+        case .settings:
+            NavigationStack {
+                SettingsContentShared(viewModel: settingsViewModel)
+                    .navigationTitle("Settings")
+            }
         }
     }
 
-    #if os(macOS)
-        private var macOSView: some View {
-            NavigationSplitView {
-                VStack(spacing: 0) {
-                    AdaptiveLogoView(height: 80)
-                        .padding(.top, 30)
-                        .padding(.bottom, 20)
-
-                    Spacer()
-
-                    VStack(spacing: 4) {
-                        ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                            NavigationButton(
-                                destination: destination,
-                                isSelected: selectedDestination == destination,
-                                animationToken: animationTokens[destination]
-                            ) {
-                                triggerAnimation(for: destination)
-                                withAnimation(.smooth) {
-                                    selectedDestination = destination
-                                }
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 20)
-                }
-                .frame(width: 220)
-            } detail: {
-                detailView
-                    .frame(minWidth: 700, minHeight: 500)
-            }
-            .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
-        }
-
-        @ViewBuilder
-        private var detailView: some View {
-            switch selectedDestination {
-            case .home:
-                ScrollView {
-                    VStack(spacing: 40) {
-                        VStack(spacing: 16) {
-                            Text("FoldingKit")
-                                .font(.system(size: 48, weight: .bold, design: .rounded))
-                                .padding(.top, 60)
-                            Text("iOS & macOS Starter Kit")
-                                .font(.title)
-                                .foregroundColor(.secondary)
-                        }
-
-                        VStack(alignment: .leading, spacing: 24) {
-                            FeatureRow(
-                                icon: "swift",
-                                title: "Swift 6 Concurrency",
-                                description: "Strict concurrency patterns"
-                            )
-                            FeatureRow(
-                                icon: "iphone.and.arrow.forward",
-                                title: "Cross-Platform",
-                                description: "iOS, iPadOS, macOS"
-                            )
-                            FeatureRow(
-                                icon: "externaldrive.fill.badge.icloud",
-                                title: "Modern Data Persistence",
-                                description: "SwiftData with iCloud sync"
-                            )
-                            FeatureRow(
-                                icon: "icloud.fill",
-                                title: "iCloud Storage Patterns",
-                                description: "Settings, keychain, documents"
-                            )
-                            FeatureRow(
-                                icon: "shippingbox.fill",
-                                title: "Swift Package Manager",
-                                description: "Clean architecture"
-                            )
-                            FeatureRow(icon: "checklist", title: "Testing", description: "Unit and UI tests")
-                            FeatureRow(
-                                icon: "hammer.fill",
-                                title: "Development Tooling",
-                                description: "SwiftLint, SwiftFormat"
-                            )
-                        }
-                        .padding(.horizontal)
-
-                        VStack(spacing: 12) {
-                            Link(
-                                "View on GitHub",
-                                destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
-                            )
-                            .font(.body)
-                            Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                                .font(.body)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.bottom, 60)
-                    }
-                }
-            case .notes:
-                NotesListView()
-            case .settings:
-                NavigationStack {
-                    SettingsContentShared(viewModel: settingsViewModel)
-                        .navigationTitle("Settings")
-                }
-            }
-        }
-    #endif
+    private func triggerAnimation(for destination: DrawerDestination) {
+        animationTokens = [destination: UUID()]
+    }
 }
 
-struct NavigationButton: View {
+private struct NavigationButton: View {
     let destination: DrawerDestination
     let isSelected: Bool
     let animationToken: UUID?
     let action: () -> Void
-    @State private var isHovered = false
+    @State private var isHovering = false
 
     var body: some View {
         Button(action: action) {
@@ -252,7 +330,7 @@ struct NavigationButton: View {
                 Group {
                     if isSelected {
                         Color.accentColor.opacity(0.15)
-                    } else if isHovered {
+                    } else if isHovering {
                         Color.accentColor.opacity(0.08)
                     } else {
                         Color.clear
@@ -263,24 +341,32 @@ struct NavigationButton: View {
         }
         .buttonStyle(.plain)
         .foregroundColor(isSelected ? .accentColor : .primary)
-        .onHover { hovering in
-            isHovered = hovering
-        }
+        .onHover { isHovering = $0 }
     }
 }
 
-extension AppNavigationView {
-    private func triggerAnimation(for destination: DrawerDestination) {
-        for item in DrawerDestination.allCases {
-            if item == destination {
-                animationTokens[item] = UUID()
-            } else {
-                animationTokens[item] = nil
-            }
+public enum DrawerDestination: String, CaseIterable {
+    case home, notes, settings
+
+    public var title: String {
+        switch self {
+        case .home: String(localized: "Home", bundle: .module)
+        case .notes: String(localized: "Notes", bundle: .module)
+        case .settings: String(localized: "Settings", bundle: .module)
+        }
+    }
+
+    public var iconName: String {
+        switch self {
+        case .home: "house.fill"
+        case .notes: "note.text"
+        case .settings: "gear"
         }
     }
 }
 
 #Preview("App Navigation") {
-    AppNavigationView(settingsViewModel: SettingsViewModel())
+    let settingsViewModel = SettingsViewModel()
+    return AppNavigationView(settingsViewModel: settingsViewModel)
+        .preferredColorScheme(settingsViewModel.darkModePreference.colorScheme)
 }
