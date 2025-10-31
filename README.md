@@ -127,95 +127,32 @@ Replace in `FeedbackSectionView.swift`:
 
 ## Project Structure
 
-Clean starter kit with 32 files total (21 source + 11 tests):
+Organized as a Swift Package-based app for clean separation of concerns.
 
 ```
 FoldingKit/
-├── FoldingKit.xcodeproj/             # Xcode project
-├── Package.swift                     # SPM manifest
-├── FoldingKit.xctestplan             # Test configuration
-├── Makefile                          # Development commands
+├── FoldingKit.xcodeproj/         # Xcode project
+├── Package.swift                 # SPM manifest for `FoldingKitCore`
+├── Makefile                      # Development commands (lint, test, format)
 │
-├── FoldingKit/                       # App target
-│   ├── FoldingKitApp.swift           # App entry point
-│   ├── Info.plist                    # App configuration
-│   ├── FoldingKit.entitlements       # Production capabilities
-│   ├── FoldingKit-Dev.entitlements   # Development capabilities
-│   └── Assets.xcassets/              # Icons, images, colors
+├── FoldingKit/                   # Main app target
+│   └── FoldingKitApp.swift       # App entry point
 │
-├── Sources/FoldingKitCore/           # Core package (24 files)
-│   ├── FoldingKitCore.swift          # Package entry point
-│   ├── Models/
-│   │   ├── AIProvider.swift          # Storage key enum (Keychain demo)
-│   │   └── SampleNote.swift          # SwiftData model
-│   ├── Services/
-│   │   ├── KeychainManager.swift     # Secure storage
-│   │   ├── SettingsManager.swift     # Settings coordinator
-│   │   ├── SettingsStorageManager.swift  # iCloud Key-Value Store
-│   │   ├── NotificationManager.swift # Push notifications (stub)
-│   │   ├── BackgroundTaskManager.swift # Background tasks (stub)
-│   │   └── DeepLinkManager.swift     # Universal links (stub)
-│   ├── ViewModels/
-│   │   └── SettingsViewModel.swift   # Settings logic (3 storage patterns)
-│   ├── Views/
-│   │   ├── MainView.swift            # Marketing display
-│   │   ├── AppNavigationView.swift   # iOS/macOS navigation
-│   │   ├── NotesListView.swift       # SwiftData notes list
-│   │   ├── NoteEditorView.swift      # Note add/edit
-│   │   ├── SettingsView.swift        # Settings entry
-│   │   ├── SettingsContentShared.swift  # Settings UI
-│   │   ├── DrawerView.swift          # iOS drawer component
-│   │   ├── AdaptiveLogoView.swift    # Logo display
-│   │   └── FeedbackSectionView.swift # Support links
-│   └── Utils/
-│       ├── AppVersion.swift          # Version info
-│       ├── Color+Extensions.swift    # Color helpers
-│       ├── Debug.swift                # Debug logging (dev/prod aware)
-│       ├── KeyboardDismissal.swift   # Keyboard handling
-│       └── View+Extensions.swift     # View extensions
+├── Sources/FoldingKitCore/       # Core business logic as a Swift Package
+│   ├── Models/                   # Data models (SwiftData, etc.)
+│   ├── Services/                 # Singleton services (Keychain, iCloud)
+│   ├── ViewModels/               # Observable objects driving the UI
+│   ├── Views/                    # Reusable SwiftUI views
+│   └── Utils/                    # Helper functions and extensions
 │
-├── Tests/FoldingKitCoreTests/        # Unit tests (7 files)
-│   ├── FoldingKitCoreTests.swift     # Basic tests
-│   ├── TestHelpers.swift             # Test utilities + mocks
-│   ├── Models/
-│   │   └── SampleNoteTests.swift     # SwiftData tests
-│   ├── ViewModels/
-│   │   └── SettingsViewModelTests.swift
-│   └── Services/
-│       ├── KeychainManagerTests.swift
-│       ├── SettingsManagerTests.swift
-│       └── SettingsStorageManagerTests.swift
+├── Tests/                        # Unit tests for `FoldingKitCore`
+├── UITests/                      # UI tests for the iOS app
+├── MacOSUITests/                 # UI tests for the macOS app
 │
-├── UITests/                          # iOS UI tests (2 files)
-│   ├── iOSUITestCase.swift           # Base test case
-│   └── BasicAppUITests.swift         # Navigation tests
-│
-├── MacOSUITests/                     # macOS UI tests (2 files)
-│   ├── MacOSUITestCase.swift         # Base test case
-│   └── MacOSBasicAppUITests.swift    # Navigation tests
-│
-├── docs/                             # Documentation
-│   ├── ai-dev/                       # AI-assisted development docs
-│   │   ├── enhancements-2025-10-27.md       # Enhancement planning
-│   │   └── completed/                        # Completed development docs
-│   ├── how-to/                       # Implementation guides
-│   │   └── APP_SERVICES.md           # App services activation guide
-│   └── README.md                     # Documentation overview
-│
-├── .cursor/rules/                    # AI development rules
-│   ├── avoid-overconfidence.mdc      # Tool/model knowledge warnings
-│   ├── best-practices.mdc            # Swift 6, SwiftUI, DRY principles
-│   └── test-principles.mdc           # Testing guidelines
-│
-├── .githooks/                        # Git automation
-│   ├── pre-commit                    # Auto-format and lint
-│   └── commit-msg                    # Conventional commit validation
-│
-├── .chglog/                          # Changelog generation config
-├── scripts/                          # Build automation scripts
-├── icon-source.icon/                 # Icon source files
-│
-└── [config files]                    # .gitignore, .swiftlint.yml, .swiftformat, etc.
+├── docs/                         # Project documentation
+├── scripts/                      # Build and automation scripts
+├── .cursor/rules/                # Rules for AI-assisted development
+└── [config files]                # .gitignore, .swiftlint.yml, etc.
 ```
 
 ---
