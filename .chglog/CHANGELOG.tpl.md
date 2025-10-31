@@ -8,23 +8,23 @@
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}} {{- range $groups -}} {{- if eq .Title "Bug Fixes" }}
 
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}} {{- range $groups -}}
   {{- if and (ne .Title "Features") (ne .Title "Bug Fixes") }}
 
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}} {{ end -}} {{ end -}}
 
 {{ range .Versions }} <a name="{{ .Tag.Name }}"></a>
@@ -37,23 +37,23 @@
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}} {{- range $groups -}} {{- if eq .Title "Bug Fixes" }}
 
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}} {{- range $groups -}}
   {{- if and (ne .Title "Features") (ne .Title "Bug Fixes") }}
 
 ### {{ .Title }}
 
 {{ range .Commits -}}
-
-- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }} {{ end -}} {{ end -}}
+- {{ if .Scope }}**{{ .Scope }}:** {{ end }}{{ .Subject }}
+{{ end -}} {{ end -}}
   {{ end -}}
 
 {{- if .NoteGroups -}} {{ range .NoteGroups -}}
