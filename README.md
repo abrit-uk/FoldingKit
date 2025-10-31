@@ -60,6 +60,185 @@ Select your target device/simulator and press ▶️ to build and run.
 
 ---
 
+## Quick Command Help
+
+### Creating a Release
+
+**Fully automated process:**
+
+1. **(Optional)** Bump version in Xcode if releasing new version:
+   - Open Xcode → Select target → General tab
+   - Change **Version**: `1.2.0` → `1.3.0`
+   - Save and close Xcode
+2. **Sync version and increment build:**
+   ```bash
+   ./scripts/update-version.sh
+   ```
+3. In Xcode, go to `Product > Archive`
+4. Distribute to App Store Connect
+5. Run release command to tag and create GitHub releases:
+   ```bash
+   make release
+   ```
+6. Push commits to remote:
+   ```bash
+   git push
+   ```
+
+**That's it!** 🎉
+
+**What this does automatically:**
+
+- ✅ Reads version from Xcode project (`MARKETING_VERSION`)
+- ✅ Auto-increments build number (`CURRENT_PROJECT_VERSION`)
+- ✅ Syncs all `MARKETING_VERSION` values in `project.pbxproj` to be consistent
+- ✅ Commits version bump
+- ✅ Generates `CHANGELOG.md` from conventional commits
+- ✅ Commits the changelog
+- ✅ Creates and pushes git tags for **both iOS and macOS**
+- ✅ Creates GitHub releases with changelog as release notes
+- ✅ Handles edge cases (no commits, no version change, etc.)
+
+**Note:** Version numbers are displayed via `AppVersion.version` which reads
+from the Bundle at runtime, so Swift files don't need updating!
+
+**Single platform only** (if needed):
+
+```bash
+make release PLATFORM=ios     # iOS only
+make release PLATFORM=macos   # macOS only
+```
+
+**Manual override** (if you need explicit control):
+
+```bash
+make release-manual VERSION=1.0.0 BUILD=3 [PLATFORM=ios|macos|both]
+```
+
+**Notes:**
+
+- Build numbers **never reset** - they increment forever across versions
+- Version 1.2.0 might have builds 1-3, then 1.3.0 continues with builds 4-6
+- Every build has a unique number across entire project history
+- Works even if old commits don't follow conventional format
+
+**Manual changelog generation** (preview without releasing):
+
+```bash
+make changelog  # Updates CHANGELOG.md from commit history
+```
+
+### App Store Connect Setup
+
+To publish your app to the App Store, you need to set up App Store Connect and
+integrate it with your Xcode project.
+
+**Initial Setup (one-time):**
+
+1. **Enroll in Apple Developer Program**
+
+   - Visit https://developer.apple.com/programs/
+   - Cost: $99/year for individuals or organizations
+   - You'll receive a Team ID (e.g., `4FQ4HSL278`)
+
+2. **Create App Records in App Store Connect**
+
+   - Visit https://appstoreconnect.apple.com
+   - Go to **My Apps** → **+** → **New App**
+   - Create separate app records for iOS and macOS (if supporting both):
+     - **iOS App:** Select iOS platform, choose unique Bundle ID
+     - **macOS App:** Select macOS platform, choose unique Bundle ID
+   - Fill in required metadata:
+     - App Name
+     - Primary Language
+     - Bundle ID (must match your Xcode project)
+     - SKU (unique identifier for your records)
+
+3. **Configure Certificates & Provisioning**
+
+   - In Xcode: Project → Signing & Capabilities
+   - Select your Team (automatically creates certificates)
+   - Enable **Automatic Signing** for development
+   - For distribution, Xcode handles this during Archive
+
+4. **Enable iCloud (if using sync features)**
+   - In App Store Connect → Your App → Features → iCloud
+   - Enable iCloud for your app
+   - In Xcode → Target → Signing & Capabilities → **+ Capability** → **iCloud**
+   - Enable **iCloud Documents** and/or **CloudKit**
+   - Container ID should match: `iCloud.$(CFBundleIdentifier)`
+
+**For Each Release:**
+
+1. **Archive in Xcode** (step 3 in release process above)
+
+   - Product → Archive
+   - Wait for build to complete
+
+2. **Distribute to App Store Connect**
+
+   - Organizer window appears automatically after archive
+   - Click **Distribute App**
+   - Select **App Store Connect**
+   - Select **Upload** (not Export)
+   - Follow prompts:
+     - ✅ Include bitcode for iOS apps (optional)
+     - ✅ Upload symbols for crash reports
+     - ✅ Automatically manage signing
+   - Click **Upload**
+
+3. **Wait for Processing** (5-30 minutes)
+
+   - App Store Connect will process your build
+   - You'll receive email when ready
+
+4. **Submit for TestFlight or App Review**
+
+   **TestFlight (beta testing):**
+
+   - App Store Connect → TestFlight → Select your build
+   - Add internal testers (up to 100, no review needed)
+   - Add external testers (requires Apple review, up to 10,000)
+   - Provide test information and beta app description
+
+   **App Store Submission:**
+
+   - App Store Connect → App Store → Select version
+   - Click **+** to add new version
+   - Select the build you uploaded
+   - Complete all required fields:
+     - Version information
+     - Screenshots (required sizes for each device type)
+     - App description, keywords, support URL
+     - Age rating questionnaire
+     - App Review Information (contact info, notes for reviewers)
+   - Submit for Review
+
+5. **Monitor Review Status**
+   - **Waiting for Review** (1-3 days typical)
+   - **In Review** (a few hours to 1 day)
+   - **Pending Developer Release** or **Ready for Sale** (you made it!)
+   - **Rejected** (address issues and resubmit)
+
+**Common Issues:**
+
+- **Missing Compliance:** Export compliance required for apps with encryption
+  - Most apps use encryption (even HTTPS)
+  - Add `ITSAppUsesNonExemptEncryption` key to `Info.plist`
+  - Set to `false` if only using standard encryption
+- **Missing Screenshots:** Required for each device size you support
+- **Invalid Provisioning:** Ensure Bundle ID matches App Store Connect exactly
+- **Capabilities Mismatch:** Entitlements in Xcode must match App Store Connect
+
+**Helpful Links:**
+
+- App Store Connect: https://appstoreconnect.apple.com
+- Developer Portal: https://developer.apple.com/account
+- Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- TestFlight Guide: https://developer.apple.com/testflight/
+
+---
+
 ## Customizing for Your App
 
 **Step 1: Rename the Project**
@@ -193,7 +372,7 @@ make test           # Run unit tests
 make build          # Build project
 make ready          # fix + test (pre-commit check)
 make changelog      # Generate CHANGELOG.md
-make release        # Create release
+make release        # Create release (see Quick Command Help above)
 ```
 
 ### Git Hooks & Automation
@@ -225,28 +404,8 @@ Examples:
 **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`,
 `ci`, `build`, `revert`
 
-### Versioning
-
-This project uses a script to manage version and build numbers. The version is
-sourced directly from the Xcode project's `MARKETING_VERSION`.
-
-**To bump the version:**
-
-1.  Set the new version in Xcode: `Target → General → Version`.
-2.  Run `make version` to automatically increment the build number and sync it
-    across the project.
-
-### Changelog Generation
-
-CHANGELOG.md is auto-generated from conventional commits:
-
-```bash
-make changelog      # Generate from all commits
-make release        # Auto-generate changelog + create git tag
-```
-
-**Important:** Never manually edit `CHANGELOG.md` - it will be overwritten on
-next release!
+**Note:** See "Quick Command Help" section above for complete release workflow
+including versioning, changelog generation, and App Store Connect integration.
 
 ### Continuous Integration
 
