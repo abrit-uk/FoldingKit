@@ -256,23 +256,29 @@ private struct MainContentArea: View {
             #endif
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemBackground))
-        .offset(x: isDrawerOpen ? drawerWidth : 0)
-        .disabled(isDrawerOpen)
+        #if os(iOS)
+            .background(Color(.systemBackground))
+        #else
+            .background(Color(nsColor: .windowBackgroundColor))
+        #endif
+            .offset(x: isDrawerOpen ? drawerWidth : 0)
+            .disabled(isDrawerOpen)
     }
 
-    private var hamburgerButton: some ToolbarContent {
-        ToolbarItem(placement: .navigationBarLeading) {
-            Button {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    isDrawerOpen.toggle()
+    #if os(iOS)
+        private var hamburgerButton: some ToolbarContent {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        isDrawerOpen.toggle()
+                    }
+                } label: {
+                    Image(systemName: "line.3.horizontal")
                 }
-            } label: {
-                Image(systemName: "line.3.horizontal")
+                .accessibilityIdentifier("hamburger_menu_button")
             }
-            .accessibilityIdentifier("hamburger_menu_button")
         }
-    }
+    #endif
 }
 
 private struct DrawerOverlay: View {
