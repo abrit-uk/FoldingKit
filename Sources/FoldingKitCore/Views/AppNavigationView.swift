@@ -42,49 +42,27 @@ struct SidebarContentView: View {
 
             VStack(spacing: 4) {
                 ForEach(DrawerDestination.allCases, id: \.self) { destination in
-                    #if os(macOS)
-                        NavigationButton(
-                            destination: destination,
-                            isSelected: selectedDestination == destination,
-                            animationToken: animationTokens[destination]
-                        ) {
-                            triggerAnimation(for: destination)
-                            onSelectDestination(destination)
-                        }
-                    #else
-                        Button {
-                            triggerAnimation(for: destination)
-                            onSelectDestination(destination)
-                        } label: {
-                            HStack {
-                                Image(systemName: destination.iconName)
-                                    .frame(width: 24)
-                                    .symbolEffect(.bounce, value: animationTokens[destination])
-                                Text(destination.title)
-                                Spacer()
-                            }
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 16)
-                            .background(selectedDestination == destination ? Color.accentColor.opacity(0.1) : Color
-                                .clear)
-                        }
-                        .foregroundColor(selectedDestination == destination ? .accentColor : .primary)
-                    #endif
+                    SidebarButton(
+                        destination: destination,
+                        isSelected: selectedDestination == destination,
+                        animationToken: animationTokens[destination]
+                    ) {
+                        triggerAnimation(for: destination)
+                        onSelectDestination(destination)
+                    }
                 }
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 20)
 
-            #if os(iOS)
-                VStack(spacing: 8) {
-                    Text("Version \(AppVersion.version)")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                    Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                        .font(.caption)
-                }
-                .padding(.bottom, 20)
-            #endif
+            VStack(spacing: 8) {
+                Text("Version \(AppVersion.version)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
+                    .font(.caption)
+            }
+            .padding(.bottom, 20)
         }
     }
 
@@ -362,42 +340,78 @@ private struct MacOSNavigationView: View {
     }
 }
 
-private struct NavigationButton: View {
+private struct SidebarButton: View {
     let destination: DrawerDestination
     let isSelected: Bool
     let animationToken: UUID?
     let action: () -> Void
     @State private var isHovering = false
 
+    private var iconWidth: CGFloat {
+        #if os(macOS)
+            20
+        #else
+            24
+        #endif
+    }
+
+    private var horizontalPadding: CGFloat {
+        #if os(macOS)
+            16
+        #else
+            20
+        #endif
+    }
+
+    private var verticalPadding: CGFloat {
+        #if os(macOS)
+            10
+        #else
+            16
+        #endif
+    }
+
+    private var selectedOpacity: Double {
+        #if os(macOS)
+            0.15
+        #else
+            0.1
+        #endif
+    }
+
+    private var backgroundColor: Color {
+        if isSelected {
+            Color.accentColor.opacity(selectedOpacity)
+        } else if isHovering {
+            Color.accentColor.opacity(0.08)
+        } else {
+            Color.clear
+        }
+    }
+
     var body: some View {
         Button(action: action) {
             HStack {
                 Image(systemName: destination.iconName)
-                    .frame(width: 20)
+                    .frame(width: iconWidth)
                     .symbolEffect(.bounce, value: animationToken)
                 Text(destination.title)
+                #if os(macOS)
                     .font(.body)
+                #endif
                 Spacer()
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                Group {
-                    if isSelected {
-                        Color.accentColor.opacity(0.15)
-                    } else if isHovering {
-                        Color.accentColor.opacity(0.08)
-                    } else {
-                        Color.clear
-                    }
-                }
-            )
+            .background(backgroundColor)
             .cornerRadius(8)
         }
         .buttonStyle(.plain)
         .foregroundColor(isSelected ? .accentColor : .primary)
-        .onHover { isHovering = $0 }
+        #if os(macOS)
+            .onHover { isHovering = $0 }
+        #endif
     }
 }
 
