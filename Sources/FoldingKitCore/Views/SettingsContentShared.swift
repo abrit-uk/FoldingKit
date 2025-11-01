@@ -183,6 +183,8 @@ struct SettingsContentShared: View {
                 #endif
                     .cornerRadius(12)
             }
+            .frame(maxWidth: 800)
+            .frame(maxWidth: .infinity)
             .padding(20)
         }
         .preferredColorScheme(viewModel.darkModePreference.colorScheme)

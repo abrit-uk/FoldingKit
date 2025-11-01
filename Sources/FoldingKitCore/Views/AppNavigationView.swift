@@ -83,65 +83,7 @@ struct DetailView: View {
         switch selectedDestination {
         case .home:
             #if os(macOS)
-                ScrollView {
-                    VStack(spacing: 40) {
-                        VStack(spacing: 16) {
-                            Text("FoldingKit")
-                                .font(.system(size: 48, weight: .bold, design: .rounded))
-                                .padding(.top, 60)
-                            Text("iOS & macOS Starter Kit")
-                                .font(.title)
-                                .foregroundColor(.secondary)
-                        }
-
-                        VStack(alignment: .leading, spacing: 24) {
-                            FeatureRow(
-                                icon: "swift",
-                                title: "Swift 6 Concurrency",
-                                description: "Strict concurrency patterns"
-                            )
-                            FeatureRow(
-                                icon: "iphone.and.arrow.forward",
-                                title: "Cross-Platform",
-                                description: "iOS, iPadOS, macOS"
-                            )
-                            FeatureRow(
-                                icon: "externaldrive.fill.badge.icloud",
-                                title: "Modern Data Persistence",
-                                description: "SwiftData with iCloud sync"
-                            )
-                            FeatureRow(
-                                icon: "icloud.fill",
-                                title: "iCloud Storage Patterns",
-                                description: "Settings, keychain, documents"
-                            )
-                            FeatureRow(
-                                icon: "shippingbox.fill",
-                                title: "Swift Package Manager",
-                                description: "Clean architecture"
-                            )
-                            FeatureRow(icon: "checklist", title: "Testing", description: "Unit and UI tests")
-                            FeatureRow(
-                                icon: "hammer.fill",
-                                title: "Development Tooling",
-                                description: "SwiftLint, SwiftFormat"
-                            )
-                        }
-                        .padding(.horizontal)
-
-                        VStack(spacing: 12) {
-                            Link(
-                                "View on GitHub",
-                                destination: URL(string: "https://github.com/foldingsky/FoldingKit")!
-                            )
-                            .font(.body)
-                            Link("Built by Folding Sky", destination: URL(string: "https://folding-sky.com/")!)
-                                .font(.body)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.bottom, 60)
-                    }
-                }
+                HomeContentView()
             #else
                 MainView(isDrawerOpen: $isDrawerOpen, settingsViewModel: settingsViewModel)
             #endif
@@ -322,6 +264,7 @@ private struct MacOSNavigationView: View {
                 }
             )
             .frame(width: 220)
+            .navigationSplitViewColumnWidth(220)
         } detail: {
             #if os(iOS)
                 DetailView(
@@ -329,8 +272,12 @@ private struct MacOSNavigationView: View {
                     settingsViewModel: settingsViewModel,
                     isDrawerOpen: .constant(false)
                 )
+                .frame(minWidth: 500, idealWidth: 800, maxWidth: .infinity)
+                .frame(maxHeight: .infinity)
             #else
                 DetailView(selectedDestination: $selectedDestination, settingsViewModel: settingsViewModel)
+                    .frame(minWidth: 500, idealWidth: 800, maxWidth: .infinity)
+                    .frame(maxHeight: .infinity)
             #endif
         }
     }
