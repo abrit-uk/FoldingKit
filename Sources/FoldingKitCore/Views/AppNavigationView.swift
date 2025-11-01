@@ -83,9 +83,17 @@ struct DetailView: View {
         switch selectedDestination {
         case .home:
             #if os(macOS)
-                HomeContentView()
+                HomeContentView(onNavigateToSettings: {
+                    selectedDestination = .settings
+                })
             #else
-                MainView(isDrawerOpen: $isDrawerOpen, settingsViewModel: settingsViewModel)
+                MainView(
+                    isDrawerOpen: $isDrawerOpen,
+                    settingsViewModel: settingsViewModel,
+                    onNavigateToSettings: {
+                        selectedDestination = .settings
+                    }
+                )
             #endif
         case .notes:
             NotesListView()

@@ -3,15 +3,21 @@ import SwiftUI
 public struct MainView: View {
     @Binding var isDrawerOpen: Bool
     @ObservedObject var settingsViewModel: SettingsViewModel
+    var onNavigateToSettings: (() -> Void)?
 
-    public init(isDrawerOpen: Binding<Bool>, settingsViewModel: SettingsViewModel) {
+    public init(
+        isDrawerOpen: Binding<Bool>,
+        settingsViewModel: SettingsViewModel,
+        onNavigateToSettings: (() -> Void)? = nil
+    ) {
         _isDrawerOpen = isDrawerOpen
         self.settingsViewModel = settingsViewModel
+        self.onNavigateToSettings = onNavigateToSettings
     }
 
     public var body: some View {
         NavigationStack {
-            HomeContentView()
+            HomeContentView(onNavigateToSettings: onNavigateToSettings)
             #if os(iOS)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {
@@ -32,6 +38,8 @@ public struct MainView: View {
 }
 
 struct HomeContentView: View {
+    var onNavigateToSettings: (() -> Void)?
+
     var body: some View {
         ScrollView {
             VStack(spacing: 40) {
@@ -96,8 +104,8 @@ struct HomeContentView: View {
                         .font(.headline)
 
                     HStack(spacing: 12) {
-                        NavigationLink {
-                            SettingsView()
+                        Button {
+                            onNavigateToSettings?()
                         } label: {
                             Label("Explore Settings", systemImage: "gear")
                         }
