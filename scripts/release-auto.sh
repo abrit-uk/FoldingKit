@@ -42,14 +42,19 @@ echo -e "${BLUE}Step 1: Reading and updating version numbers${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 
-./scripts/update-version.sh
+VERSION_DIR=$(mktemp -d "${TMPDIR:-/tmp}/foldingkit-version.XXXXXX")
+trap 'rm -rf "$VERSION_DIR"' EXIT
+
+./scripts/update-version.sh "$VERSION_DIR"
 
 # Read the version and build numbers that were processed
-VERSION=$(cat /tmp/foldingkit_version.txt)
-BUILD=$(cat /tmp/foldingkit_build.txt)
+VERSION=$(cat "$VERSION_DIR/version")
+BUILD=$(cat "$VERSION_DIR/build")
 
-# Clean up temp files
-rm -f /tmp/foldingkit_version.txt /tmp/foldingkit_build.txt
+if [ -z "$VERSION" ] || [ -z "$BUILD" ]; then
+    echo -e "${RED}❌ Error: update-version.sh did not report a version and build${NC}"
+    exit 1
+fi
 
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo -e "${BLUE}Step 2: Committing version changes${NC}"
