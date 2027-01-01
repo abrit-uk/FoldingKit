@@ -3,8 +3,15 @@
 # Update version numbers across the project
 # Reads from Xcode project.pbxproj and updates all references
 #
+# Usage: ./scripts/update-version.sh [OUTPUT_DIR]
+# When OUTPUT_DIR is given, the version and new build number are written to
+# OUTPUT_DIR/version and OUTPUT_DIR/build. OUTPUT_DIR must be a private
+# directory owned by the current user (e.g. from `mktemp -d`).
+#
 
 set -e
+
+OUTPUT_DIR="${1:-}"
 
 # Colors for output
 RED='\033[0;31m'
@@ -18,6 +25,17 @@ PROJECT_FILE="FoldingKit.xcodeproj/project.pbxproj"
 if [ ! -f "$PROJECT_FILE" ]; then
     echo -e "${RED}❌ Error: Could not find $PROJECT_FILE${NC}"
     exit 1
+fi
+
+if [ -n "$OUTPUT_DIR" ]; then
+    if [ -L "$OUTPUT_DIR" ] || [ ! -d "$OUTPUT_DIR" ] || [ ! -O "$OUTPUT_DIR" ]; then
+        echo -e "${RED}❌ Error: $OUTPUT_DIR must be a directory owned by the current user${NC}"
+        exit 1
+    fi
+    if [ -n "$(find "$OUTPUT_DIR" -maxdepth 0 \( -perm -020 -o -perm -002 \))" ]; then
+        echo -e "${RED}❌ Error: $OUTPUT_DIR must not be writable by other users${NC}"
+        exit 1
+    fi
 fi
 
 # Read current version and build from Xcode project
@@ -81,7 +99,11 @@ echo -e "${BLUE}📦 Version: ${CURRENT_VERSION}${NC}"
 echo -e "${BLUE}🔢 Build: ${NEW_BUILD} (was ${CURRENT_BUILD})${NC}"
 echo ""
 
-# Export for use by release script
-echo "${CURRENT_VERSION}" > /tmp/foldingkit_version.txt
-echo "${NEW_BUILD}" > /tmp/foldingkit_build.txt
+# Hand off to the release script; noclobber refuses pre-existing files and links
+if [ -n "$OUTPUT_DIR" ]; then
+    set -o noclobber
+    printf '%s\n' "$CURRENT_VERSION" > "$OUTPUT_DIR/version"
+    printf '%s\n' "$NEW_BUILD" > "$OUTPUT_DIR/build"
+    set +o noclobber
+fi
 
